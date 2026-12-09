@@ -35,7 +35,7 @@ La exposición dura unos 10 minutos: **4 de presentación** y **6 de preguntas**
 | 3:10-3:35 | 8 · Email | «Llega al momento, con su nombre en el asunto. Cabecera, cuerpo, botón y pie. Primero le doy la guía y después le invito a reservar.» |
 | 3:35-4:00 | 9-10 · Medición y cierre | «Lo mido con un indicador por pieza: el CTR del post, la conversión de la landing y los clics a reservar del email. Un mensaje, tres piezas y un solo recorrido. Gracias.» |
 
-**Consejos:** mira al profesor, no a la pantalla. Si te sobra tiempo, enseña la página única y prueba la landing en directo.
+**Consejos:** mira al profesor, no a la pantalla. Si te sobra tiempo, enseña la web de la campaña y prueba el formulario en directo.
 
 ## 3. Banco de preguntas
 
