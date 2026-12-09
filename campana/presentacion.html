@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Presentación · Acierta a la primera · Proyecto 1X02</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="campana.css">
+  <style>
+    /* 10 diapositivas de 1920×1080. Flechas / espacio para avanzar, F para pantalla completa. */
+    html, body { height: 100%; overflow: hidden; background: #000; }
+    .deck { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; }
+    .slide { position: absolute; inset: 0; background: var(--bg); padding: 90px 110px; display: none; overflow: hidden; }
+    .slide.on { display: block; }
+    .slide::after { content: attr(data-n) " / 10"; position: absolute; right: 110px; bottom: 50px; font-family: var(--mono); font-size: 18px; color: var(--faint); letter-spacing: .1em; }
+    .slide .brand { position: absolute; left: 110px; bottom: 44px; font-family: var(--serif); font-size: 30px; color: var(--muted); }
+    .slide .brand span { color: var(--amber); font-style: italic; }
+    .eyebrow { font-size: 18px; }
+    h2.t { font-family: var(--serif); font-weight: 400; font-size: 96px; line-height: 1; letter-spacing: -.015em; margin: 22px 0 50px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .box { border: 1px solid var(--line); background: var(--panel); border-radius: 26px; padding: 38px; }
+    .box h3 { font-family: var(--mono); font-weight: 500; font-size: 18px; letter-spacing: .14em; text-transform: uppercase; color: var(--amber); margin-bottom: 18px; }
+    .box p, .box li { font-size: 27px; line-height: 1.4; color: #dedad3; }
+    .box ul { list-style: none; display: grid; gap: 12px; }
+    .box li::before { content: "— "; color: var(--amber); }
+    /* En las diapositivas la cursiva va en ámbar (el degradado cromado se ve mal al exportar a PDF) */
+    .slide em.chrome { background: none; color: var(--amber); -webkit-text-fill-color: var(--amber); }
+    .box p.big { font-family: var(--serif); font-size: 46px; line-height: 1.1; color: var(--fg); }
+    .big { font-family: var(--serif); font-size: 44px; line-height: 1.1; color: var(--fg); }
+    b, strong { color: var(--fg); font-weight: 600; }
+
+    /* 1 · Portada */
+    #s1 { background: #dea049; color: #140d04; }
+    #s1 img { position: absolute; right: 150px; top: 60px; height: 960px; border-radius: 30px; box-shadow: 0 40px 90px -30px rgba(60,30,0,.6); }
+    #s1 h1 { font-family: var(--serif); font-weight: 400; font-size: 168px; line-height: .9; letter-spacing: -.02em; margin: 40px 0 40px; max-width: 1100px; }
+    #s1 h1 em { font-style: italic; display: block; }
+    #s1 p { font-size: 32px; max-width: 900px; }
+    #s1 .meta { position: absolute; left: 110px; bottom: 90px; font-family: var(--mono); font-size: 22px; letter-spacing: .08em; }
+    #s1 .eyebrow { color: #140d04; }
+    #s1 .eyebrow::before { background: #140d04; }
+    #s1::after, #s10::after { color: rgba(20,13,4,.5); }
+
+    /* 3 · Identidad */
+    .swatches { display: flex; gap: 18px; margin-top: 8px; }
+    .sw { width: 120px; }
+    .sw i { display: block; height: 120px; border-radius: 20px; border: 1px solid var(--line); margin-bottom: 10px; }
+    .sw span { font-family: var(--mono); font-size: 16px; color: var(--muted); }
+
+    /* 4 · Recorrido */
+    .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; align-items: stretch; margin-top: 30px; }
+    .step { position: relative; padding: 34px 30px; border: 1px solid var(--line); background: var(--panel); border-radius: 26px; margin-right: 46px; }
+    .step:last-child { margin-right: 0; background: var(--amber); color: #140d04; border-color: var(--amber); }
+    .step:last-child p, .step:last-child h3 { color: #140d04; }
+    .step:not(:last-child)::after { content: "→"; position: absolute; right: -42px; top: 50%; transform: translateY(-50%); font-size: 40px; color: var(--amber); }
+    .step .n { font-family: var(--serif); font-size: 70px; line-height: 1; color: var(--amber); }
+    .step:last-child .n { color: #140d04; }
+    .step h3 { font-size: 30px; margin: 14px 0 10px; font-weight: 600; }
+    .step p { font-size: 22px; color: #cfccc6; line-height: 1.4; }
+    .under { margin-top: 50px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+
+    /* 5 · Foto */
+    .photo-wrap { position: absolute; left: 110px; top: 90px; height: 900px; }
+    .photo-wrap img { height: 900px; border-radius: 20px; }
+    .thirds { position: absolute; inset: 0; border-radius: 20px;
+      background:
+        linear-gradient(90deg, transparent calc(33.33% - 1px), rgba(255,255,255,.75) calc(33.33% - 1px), rgba(255,255,255,.75) calc(33.33% + 1px), transparent calc(33.33% + 1px), transparent calc(66.66% - 1px), rgba(255,255,255,.75) calc(66.66% - 1px), rgba(255,255,255,.75) calc(66.66% + 1px), transparent calc(66.66% + 1px)),
+        linear-gradient(180deg, transparent calc(33.33% - 1px), rgba(255,255,255,.75) calc(33.33% - 1px), rgba(255,255,255,.75) calc(33.33% + 1px), transparent calc(33.33% + 1px), transparent calc(66.66% - 1px), rgba(255,255,255,.75) calc(66.66% - 1px), rgba(255,255,255,.75) calc(66.66% + 1px), transparent calc(66.66% + 1px)); }
+    .right { position: absolute; left: 720px; right: 110px; top: 90px; }
+    .right h2.t { margin-bottom: 36px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .grid2 .box { padding: 30px; }
+    .grid2 .box p { font-size: 24px; }
+
+    /* 6-8 · Piezas */
+    .pieces { position: absolute; left: 110px; top: 300px; display: flex; gap: 22px; align-items: flex-start; }
+    .pieces img { border-radius: 16px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.8); }
+    .notes { position: absolute; right: 110px; top: 90px; width: 640px; display: grid; gap: 22px; }
+    .notes .box { padding: 28px 32px; }
+    .notes .box p, .notes .box li { font-size: 23px; }
+    .phone { width: 330px; border-radius: 40px !important; border: 8px solid #1d1d20; }
+    .email-shot { width: 560px; height: 690px; object-fit: cover; object-position: top; border-radius: 18px; }
+
+    /* 9 · KPIs */
+    .kpi .num { font-family: var(--serif); font-size: 110px; line-height: 1; color: var(--amber); margin: 6px 0 14px; }
+    .kpi .f { font-family: var(--mono); font-size: 18px; color: var(--muted); margin-top: 18px; line-height: 1.5; }
+
+    /* 10 · Cierre */
+    #s10 { background: #dea049; color: #140d04; display: flex; flex-direction: column; justify-content: center; }
+    #s10 h2 { font-family: var(--serif); font-weight: 400; font-size: 150px; line-height: .92; letter-spacing: -.02em; }
+    #s10 h2 em { font-style: italic; }
+    #s10 p { font-size: 32px; margin-top: 40px; }
+    #s10 .links { margin-top: 60px; font-family: var(--mono); font-size: 24px; line-height: 1.8; }
+
+    .nav { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: 12px; color: #666; }
+    @media print {
+      html, body { height: auto; overflow: visible; background: var(--bg); }
+      .deck { position: static; transform: none !important; }
+      .slide { position: relative; display: block !important; width: 1920px; height: 1080px; page-break-after: always; break-after: page; }
+      .nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+  <!-- 1 · PORTADA -->
+  <section class="slide on" id="s1" data-n="01">
+    <span class="eyebrow">Proyecto 1X02 · Una campaña, tres piezas</span>
+    <h1>Deja de devolver ropa. <em>Acierta a la primera.</em></h1>
+    <p>Campaña integrada para <b style="color:#140d04">Mejórate</b>, la asesoría de imagen de <b style="color:#140d04">@jjn.dzz</b>: Instagram → landing → email.</p>
+    <p class="meta">Nombre Apellido · Nombre Apellido &nbsp;·&nbsp; Marketing Digital · IES Las Salinas</p>
+    <img src="../img/fotos/retrato/jano-1676.jpg" alt="Foto de producto de la campaña">
+  </section>
+
+  <!-- 2 · BRIEFING -->
+  <section class="slide" id="s2" data-n="02">
+    <span class="eyebrow">Briefing</span>
+    <h2 class="t">Negocio, público y <em class="chrome">objetivo.</em></h2>
+    <div class="grid3">
+      <div class="box"><h3>Negocio</h3>
+        <p><b>Mejórate</b>: asesoría de imagen masculina de Jano Arribas (@jjn.dzz). Ropa, colorimetría y barbería. Online o en persona en Cádiz.</p>
+        <p style="margin-top:16px">Vende su tiempo: la puerta de entrada es una <b>videollamada gratis de 20 min</b>.</p></div>
+      <div class="box"><h3>Público</h3>
+        <p><b>Hombres de 16 a 40 años</b> que viven en Instagram y TikTok y compran ropa online.</p>
+        <p style="margin-top:16px">Su problema: piden, no les queda bien y devuelven. No saben qué les favorece.</p></div>
+      <div class="box"><h3>Objetivo</h3>
+        <p class="big">Conseguir <span class="amber">150 suscriptores</span> en 4 semanas</p>
+        <p style="margin-top:16px">con la guía gratis «7 trucos para acertar con la ropa online», y que <b>30</b> de ellos reserven la videollamada gratis.</p></div>
+    </div>
+    <p class="brand">jjn<span>.</span>dzz</p>
+  </section>
+
+  <!-- 3 · MENSAJE E IDENTIDAD -->
+  <section class="slide" id="s3" data-n="03">
+    <span class="eyebrow">Un mensaje, una identidad</span>
+    <h2 class="t">«Deja de devolver ropa. <em class="chrome">Acierta a la primera.»</em></h2>
+    <div class="grid3">
+      <div class="box"><h3>Mensaje</h3>
+        <ul><li>El mismo titular en el post, la landing y el email.</li><li>Promesa: <b>7 trucos gratis</b> + 20 min de videollamada.</li><li>Tono cercano, de tú. «La moda no tiene reglas».</li></ul></div>
+      <div class="box"><h3>Color</h3>
+        <div class="swatches">
+          <div class="sw"><i style="background:#060607"></i><span>#060607<br>Negro web</span></div>
+          <div class="sw"><i style="background:#e1a14a"></i><span>#E1A14A<br>Ámbar</span></div>
+          <div class="sw"><i style="background:#f3f1ec"></i><span>#F3F1EC<br>Hueso</span></div>
+        </div>
+        <p style="margin-top:20px;font-size:23px">El ámbar sale de la <b>pared de la foto</b>: une la foto con todas las piezas.</p></div>
+      <div class="box"><h3>Tipografía</h3>
+        <p style="font-family:var(--serif);font-size:58px;line-height:1">Instrument Serif <em class="chrome">cursiva</em></p>
+        <p style="margin-top:10px">Inter para el texto</p>
+        <p style="font-family:var(--mono);font-size:22px;margin-top:10px;color:var(--muted)">JETBRAINS MONO · ETIQUETAS</p>
+        <p style="margin-top:14px;font-size:23px">Las mismas que la web de Mejórate.</p></div>
+    </div>
+    <p class="brand">jjn<span>.</span>dzz</p>
+  </section>
+
+  <!-- 4 · RECORRIDO -->
+  <section class="slide" id="s4" data-n="04">
+    <span class="eyebrow">Esquema del recorrido</span>
+    <h2 class="t">Un único camino, <em class="chrome">paso a paso.</em></h2>
+    <div class="flow">
+      <div class="step"><span class="n">1</span><h3>Ve el post</h3><p>Carrusel en Instagram con la foto de producto y 3 trucos.</p></div>
+      <div class="step"><span class="n">2</span><h3>Toca el enlace</h3><p>Enlace en la bio + story con sticker «Guía gratis».</p></div>
+      <div class="step"><span class="n">3</span><h3>Se apunta</h3><p>Landing: nombre, correo y qué quiere mejorar.</p></div>
+      <div class="step"><span class="n">4</span><h3>Recibe el email</h3><p>Bienvenida al momento con la guía y una invitación.</p></div>
+      <div class="step"><span class="n">5</span><h3>Reserva</h3><p>Videollamada gratis de 20 min en la web de Mejórate.</p></div>
+    </div>
+    <div class="under">
+      <div class="box"><h3>Atraer</h3><p>Redes sociales · alcance y clics</p></div>
+      <div class="box"><h3>Convertir</h3><p>Landing · datos a cambio de la guía</p></div>
+      <div class="box"><h3>Fidelizar</h3><p>Email · bienvenida y siguiente paso</p></div>
+    </div>
+    <p class="brand">jjn<span>.</span>dzz</p>
+  </section>
+
+  <!-- 5 · FOTOGRAFÍA -->
+  <section class="slide" id="s5" data-n="05">
+    <div class="photo-wrap"><img src="../img/fotos/jano-1676.jpg" alt="Foto de producto con la cuadrícula de tercios"><div class="thirds"></div></div>
+    <div class="right">
+      <span class="eyebrow">Fotografía de producto</span>
+      <h2 class="t">El producto es <em class="chrome">el look.</em></h2>
+      <div class="grid2">
+        <div class="box"><h3>Luz</h3><p>Luz natural de día, suave y lateral: sin sombras duras, se ve la textura del cuero.</p></div>
+        <div class="box"><h3>Fondo</h3><p>Pared lisa naranja: no distrae y hace contraste con el negro. Las botas camel repiten el color.</p></div>
+        <div class="box"><h3>Encuadre</h3><p>Vertical y plano entero: de la cabeza a los pies, sin cortar nada. Es lo que el cliente quiere ver: el conjunto.</p></div>
+        <div class="box"><h3>Composición</h3><p>Los ojos caen en el tercio superior, el cuerpo en la columna central y mira a la izquierda, hacia el texto del post.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · PIEZA 1: REDES -->
+  <section class="slide" id="s6" data-n="06">
+    <span class="eyebrow">Pieza 1 · Redes sociales</span>
+    <h2 class="t" style="max-width:1100px">Instagram: <em class="chrome">carrusel + story.</em></h2>
+    <div class="pieces" style="top:290px">
+      <img src="redes/post-1.png" style="width:330px" alt="Post 1">
+      <img src="redes/post-2.png" style="width:330px" alt="Post 2">
+      <img src="redes/story.png" style="width:262px" alt="Story">
+    </div>
+    <div class="notes" style="top:300px;width:560px">
+      <div class="box"><h3>Por qué Instagram</h3><p>Es donde está el público (16-40) y donde Jano ya tiene comunidad. El carrusel se guarda y se comparte; la story lleva enlace directo.</p></div>
+      <div class="box"><h3>Cómo lleva a la landing</h3><ul><li>Última diapositiva: «Enlace en mi bio».</li><li>Story con sticker de enlace.</li><li>Enlaces con UTM para medir.</li></ul></div>
+      <div class="box"><h3>Cuándo</h3><p>Martes y jueves, 20:00-21:30.</p></div>
+    </div>
+    <p class="brand">jjn<span>.</span>dzz</p>
+  </section>
+
+  <!-- 7 · PIEZA 2: LANDING -->
+  <section class="slide" id="s7" data-n="07">
+    <span class="eyebrow">Pieza 2 · Landing page</span>
+    <h2 class="t">Una página, <em class="chrome">una acción.</em></h2>
+    <div class="pieces" style="top:290px">
+      <img class="phone" src="img/landing-movil-1.png" alt="Landing en el móvil">
+      <img class="phone" src="img/landing-movil-2.png" alt="Formulario de la landing">
+    </div>
+    <div class="notes" style="top:110px;width:820px">
+      <div class="box"><h3>Acción</h3><p>Descargar la guía. Un solo botón ámbar repetido, sin menú ni enlaces que distraigan.</p></div>
+      <div class="box"><h3>Datos ↔ regalo</h3><p><b>Nombre, correo</b> y <b>qué quiere mejorar</b> (para segmentar). A cambio: guía de 7 trucos + videollamada gratis. Casilla de consentimiento (RGPD).</p></div>
+      <div class="box"><h3>Móvil primero</h3><ul><li>Titular y foto en la primera pantalla.</li><li>Campos y botones grandes (56 px), sin desplegables.</li><li>Botón fijo abajo que se oculta al llegar al formulario.</li><li>Aviso si el correo tiene un error típico («gmial.com»).</li></ul></div>
+    </div>
+    <p class="brand">jjn<span>.</span>dzz</p>
+  </section>
+
+  <!-- 8 · PIEZA 3: EMAIL -->
+  <section class="slide" id="s8" data-n="08">
+    <span class="eyebrow">Pieza 3 · Email marketing</span>
+    <h2 class="t">Bienvenida que <em class="chrome">cumple la promesa.</em></h2>
+    <div class="pieces" style="top:290px"><img class="email-shot" src="img/email.png" alt="Email de bienvenida"></div>
+    <div class="notes" style="top:300px;width:1000px">
+      <div class="box"><h3>Asunto y preheader</h3><p><b>«Álex, tu guía para acertar a la primera ya está aquí»</b><br><span class="muted">7 trucos para dejar de devolver ropa (y un regalo de 20 minutos)</span></p></div>
+      <div class="box"><h3>Estructura</h3><ul><li><b>Cabecera:</b> marca jjn.dzz, se reconoce al abrir.</li><li><b>Cuerpo:</b> titular de la campaña + foto + resumen de 3 trucos.</li><li><b>Botón:</b> «Abrir mi guía» y después «Reservar videollamada gratis».</li><li><b>Pie:</b> redes, por qué lo recibe y darse de baja.</li></ul></div>
+      <div class="box"><h3>A quién y cuándo</h3><p>A quien se apunta en la landing, <b>en el momento</b> (automatización). Segmentado por lo que eligió: ropa, colores, pelo y barba o todo.</p></div>
+    </div>
+    <p class="brand">jjn<span>.</span>dzz</p>
+  </section>
+
+  <!-- 9 · MEDICIÓN -->
+  <section class="slide" id="s9" data-n="09">
+    <span class="eyebrow">Cómo lo medimos</span>
+    <h2 class="t">Tres indicadores, <em class="chrome">uno por pieza.</em></h2>
+    <div class="grid3">
+      <div class="box kpi"><h3>Redes · CTR</h3><p class="num">≥ 1,5 %</p><p>Clics en el enlace de la bio y el sticker entre las personas alcanzadas.</p><p class="f">Clics ÷ alcance × 100<br>Instagram Insights + UTM</p></div>
+      <div class="box kpi"><h3>Landing · Conversión</h3><p class="num">≥ 25 %</p><p>Visitas a la landing que dejan su correo.</p><p class="f">Altas ÷ visitas × 100<br>Formspree + analítica web</p></div>
+      <div class="box kpi"><h3>Email · Clic a reservar</h3><p class="num">≥ 20 %</p><p>Suscriptores que pulsan «Reservar videollamada» (y cuántos reservan).</p><p class="f">Clics ÷ emails entregados × 100<br>MailerLite + hoja de reservas</p></div>
+    </div>
+    <p style="margin-top:40px;font-size:26px;color:var(--muted)">Además miramos la tasa de apertura del email (objetivo ≥ 50 %, al ser un correo esperado) y el resultado final: <b>reservas que vienen de la campaña</b> (utm_campaign=acierta).</p>
+    <p class="brand">jjn<span>.</span>dzz</p>
+  </section>
+
+  <!-- 10 · CIERRE -->
+  <section class="slide" id="s10" data-n="10">
+    <span class="eyebrow" style="color:#140d04">Resumen</span>
+    <h2>Un mensaje. Tres piezas. <em>Un solo recorrido.</em></h2>
+    <p>Instagram atrae con la foto, la landing convierte con la guía y el email lleva a la videollamada gratis.</p>
+    <p class="links">jnnddzzz.github.io/mejorate-campana/campana/landing.html<br>@jjn.dzz · ¿Preguntas?</p>
+  </section>
+</div>
+<p class="nav">← → para pasar · F pantalla completa</p>
+
+<script>
+  const deck = document.getElementById("deck");
+  const slides = [...document.querySelectorAll(".slide")];
+  let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+  function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); deck.style.transform = `scale(${s}) translate(-50%, -50%)`; }
+  function show(n) { i = Math.max(0, Math.min(slides.length - 1, n)); slides.forEach((s, k) => s.classList.toggle("on", k === i)); history.replaceState(null, "", "#" + (i + 1)); }
+  addEventListener("resize", fit); fit(); show(i);
+  addEventListener("keydown", e => {
+    if (["ArrowRight", "ArrowDown", " ", "PageDown"].includes(e.key)) show(i + 1);
+    if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) show(i - 1);
+    if (e.key === "f" || e.key === "F") document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  });
+  deck.addEventListener("click", e => show(e.clientX > innerWidth / 2 ? i + 1 : i - 1));
+</script>
+</body>
+</html>

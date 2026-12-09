@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proyecto 1X02 · Acierta a la primera · Campaña de Mejórate</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="campana.css">
+  <style>
+    .wrap { max-width: 960px; margin: 0 auto; padding: 28px 20px 60px; }
+    h1 { font-size: clamp(48px, 10vw, 96px); margin: 18px 0 14px; }
+    .intro { color: var(--muted); font-size: 18px; max-width: 36em; }
+    .flow { font-family: var(--mono); font-size: 13px; color: var(--amber); margin: 22px 0 36px; letter-spacing: .06em; }
+    .list { display: grid; gap: 12px; }
+    @media (min-width: 760px) { .list { grid-template-columns: 1fr 1fr; } }
+    .item { display: block; text-decoration: none; padding: 22px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--line); transition: border-color .2s, transform .2s; }
+    .item:hover { border-color: var(--amber); transform: translateY(-2px); }
+    .item small { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--amber); }
+    .item h2 { font-family: var(--serif); font-weight: 400; font-size: 34px; margin: 6px 0 4px; }
+    .item p { color: var(--muted); font-size: 15px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="eyebrow">Marketing Digital · Proyecto 1X02</span>
+    <h1 class="serif">Acierta a <em class="chrome">la primera.</em></h1>
+    <p class="intro">Campaña integrada para Mejórate, la asesoría de imagen de @jjn.dzz. Un objetivo, un mensaje y una identidad en tres piezas.</p>
+    <p class="flow">Instagram → landing (guía gratis) → email de bienvenida → reserva de videollamada</p>
+    <div class="list">
+      <a class="item" href="redes.html"><small>Pieza 1</small><h2>Instagram</h2><p>Carrusel, story, texto, bio y enlaces.</p></a>
+      <a class="item" href="landing.html"><small>Pieza 2</small><h2>Landing page</h2><p>Recoge nombre y correo a cambio de la guía.</p></a>
+      <a class="item" href="email.html"><small>Pieza 3</small><h2>Email de bienvenida</h2><p>Entrega la guía y lleva a reservar.</p></a>
+      <a class="item" href="guia.html"><small>El regalo</small><h2>La guía</h2><p>7 trucos para acertar con la ropa online.</p></a>
+      <a class="item" href="presentacion.html"><small>Exposición</small><h2>Presentación</h2><p>10 diapositivas. Flechas para pasar. También en <span class="amber">PDF</span>.</p></a>
+      <a class="item" href="presentacion.pdf"><small>Descargar</small><h2>Presentación en PDF</h2><p>Para entregar o proyectar sin internet.</p></a>
+    </div>
+  </div>
+</body>
+</html>

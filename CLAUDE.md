@@ -51,7 +51,7 @@ Hombres de **16 a 40 años**, usuarios de redes sociales, que no saben vestirse 
 
 ## Técnica
 - HTML/CSS/JS estático sin dependencias: `index.html`, `css/styles.css`, `js/main.js`. Apto para GitHub Pages.
-- Repositorio: `jnnddzzz/mejorate` (antes se planeó como «estetica»).
+- Repositorio: `jnnddzzz/mejorate-campana`, **copia** de `jnnddzzz/mejorate` para el Proyecto 1X02 de clase. La web original (`jnnddzzz/mejorate`) **no se toca** desde aquí.
 - Configuración editable al principio de `js/main.js` (`CONFIG`): teléfono (WhatsApp de confirmación), `formEndpoint`, horario y días de antelación.
 - Fotos en `img/fotos/jano-XXXX.jpg` (1400 px) y `img/fotos/thumb/` (420 px). Salen de Google Drive, carpeta «mis fotos» y su subcarpeta «chandalesç».
 - Reglas de fotos (pedidas por Jano): Jano centrado, **nunca cortar cabeza ni zapatos**, y **solo una foto por outfit**. El centrado se hace con detección de persona (YOLO): los recortes solo quitan laterales, centrados en la caja de la persona (máx. 3:5). Nunca usar `object-fit: cover` con fotos de Jano en marcos de otra proporción.
@@ -59,6 +59,16 @@ Hombres de **16 a 40 años**, usuarios de redes sociales, que no saben vestirse 
 - Descartadas por outfit repetido: 0629, 5327, 9421, 9738, 8057, 2241. Por calidad: 9065. No descargada (8 MB, demasiado grande para el conector): IMG_0870.JPG.
 - Efectos: frase de dolor rotatoria en portada (`#pr-text`), tarjeta de próximas horas (`#consult`), frases que entran por los lados (`.lit`), tarjetas de estilo + lightbox (`#style-grid`), fotos de «Sobre mí» con barrido (`#about-frame`), calendario de mes (`#days`, `#slots`), lightbox, títulos palabra a palabra (`.split`) y scroll spy.
 - Vista previa privada: https://claude.ai/artifact/2FYycAd2ZJYSmznCAxgCzx
+
+## Campaña «Acierta a la primera» (Proyecto 1X02, Marketing Digital)
+- Encargo (por parejas): campaña integrada con 3 piezas (redes con foto de producto propia, landing que recoge datos a cambio de algo, email que sigue el recorrido), mismo objetivo, mensaje e identidad; presentación de 8-10 diapositivas con briefing, recorrido, piezas y 2-3 indicadores; exposición de 4 min + 6 de preguntas.
+- Todo en `campana/` (ver `README.md`). Recorrido: carrusel + story de Instagram → `landing.html` (nombre, correo, qué quiere mejorar + consentimiento) → `email.html` de bienvenida → reserva en la web real (`https://jnnddzzz.github.io/mejorate/#reservar`, con UTM `utm_campaign=acierta`).
+- Regalo: guía «7 trucos para acertar con la ropa online» (`guia.html`). Mensaje: «Deja de devolver ropa. Acierta a la primera.»
+- Foto de producto: `jano-1676` (cuero negro, pared naranja). Acento ámbar `#E1A14A` sacado de la pared. Ojos en el tercio superior, mira a la izquierda (hacia el texto del post).
+- Objetivo: 150 suscriptores en 4 semanas, 30 reservas. KPIs: CTR redes ≥ 1,5 %, conversión landing ≥ 25 %, clic a reservar del email ≥ 20 %.
+- Las altas de la landing van al mismo Formspree (`mjyyzqkr`) con asunto «Nuevo suscriptor (guía)». Si se crea un formulario aparte, cambiar `LANDING.endpoint` en `landing.html`.
+- El email usa imágenes con la URL de GitHub Pages de `mejorate-campana` (activar Pages para que se vean).
+- Imágenes y PDF se regeneran con `node campana/export.js`. Respuestas del banco de preguntas: `campana/PREPARACION-ORAL.md`.
 
 ## Pendiente
 - [x] Fotos de Jano de Drive (34 looks).

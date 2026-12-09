@@ -1,0 +1,48 @@
+/* Campaña «Acierta a la primera» · identidad compartida por las tres piezas.
+   Misma base que la web de Mejórate (oscuro, Instrument Serif + Inter + JetBrains Mono, cromado)
+   y un acento ámbar sacado de la pared de la foto de producto (jano-1676). */
+:root {
+  --bg: #060607;
+  --panel: #111113;
+  --fg: #f3f1ec;
+  --muted: #a5a29c;
+  --faint: #6f6c67;
+  --line: rgba(255, 255, 255, .12);
+  --line-strong: rgba(255, 255, 255, .26);
+  --amber: #e1a14a;
+  --amber-soft: rgba(225, 161, 74, .14);
+  --chrome: linear-gradient(100deg, #ffffff 0%, #c9d3e0 28%, #efe3ff 52%, #b8c8dc 74%, #ffffff 100%);
+  --error: #ff6369;
+  --ok: #4fd18b;
+  --serif: "Instrument Serif", Georgia, serif;
+  --sans: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --radius: 20px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+.logo { font-family: var(--serif); font-size: 26px; letter-spacing: -.01em; text-decoration: none; }
+.logo span { color: var(--amber); font-style: italic; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); display: inline-flex; gap: 10px; align-items: center; }
+.eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--amber); }
+.serif { font-family: var(--serif); font-weight: 400; letter-spacing: -.015em; line-height: 1.02; }
+em.chrome, .chrome { font-style: italic; background: var(--chrome); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+.amber { color: var(--amber); }
+.tag { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+  padding: 7px 12px; border: 1px solid var(--line-strong); border-radius: 99px; color: var(--fg); }
+.tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 0 4px var(--amber-soft); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 26px; border-radius: 99px;
+  font-weight: 600; font-size: 17px; text-decoration: none; cursor: pointer; border: 0; transition: transform .2s, box-shadow .2s, opacity .2s; }
+.btn-amber { background: var(--amber); color: #120c04; box-shadow: 0 10px 30px -10px rgba(225, 161, 74, .7); }
+.btn-amber:hover { transform: translateY(-1px); box-shadow: 0 14px 34px -10px rgba(225, 161, 74, .85); }
+.btn-ghost { border: 1px solid var(--line-strong); background: transparent; color: var(--fg); }
+.btn[disabled] { opacity: .55; cursor: not-allowed; transform: none; }

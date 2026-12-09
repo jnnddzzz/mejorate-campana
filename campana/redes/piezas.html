@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Piezas de Instagram (plantillas a tamaño real) · Acierta a la primera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../campana.css">
+  <style>
+    /* Cada pieza mide exactamente lo que pide Instagram. Se exportan a PNG con export.js */
+    body { background: #222; display: flex; flex-wrap: wrap; gap: 40px; padding: 40px; }
+    .piece { position: relative; overflow: hidden; flex: none; color: var(--fg); }
+    .post { width: 1080px; height: 1350px; }
+    .story { width: 1080px; height: 1920px; }
+    .wall { background: #dea049; }
+    .ink { color: #140d04; }
+    .handle { font-family: var(--mono); font-size: 26px; letter-spacing: .12em; text-transform: uppercase; }
+    .pill { display: inline-flex; align-items: center; gap: 14px; padding: 18px 30px; border-radius: 99px; font-family: var(--mono); font-size: 26px; letter-spacing: .08em; text-transform: uppercase; }
+
+    /* POST 1 · foto de producto */
+    #post-1 img { position: absolute; right: 0; top: 0; height: 1350px; width: auto; }
+    #post-1 .fade { position: absolute; inset: 0 auto 0 0; width: 520px; background: linear-gradient(90deg, #dea049 70%, rgba(222,160,73,0)); }
+    #post-1 .txt { position: absolute; left: 64px; top: 70px; width: 470px; }
+    #post-1 h1 { font-family: var(--serif); font-weight: 400; font-size: 132px; line-height: .92; letter-spacing: -.02em; margin-top: 30px; }
+    #post-1 h1 em { display: block; font-style: italic; }
+    #post-1 .bottom { position: absolute; left: 64px; bottom: 64px; }
+    #post-1 .pill { background: #140d04; color: #f3f1ec; }
+    #post-1 .pill b { color: var(--amber); }
+    #post-1 .logo { position: absolute; left: 64px; bottom: 150px; font-size: 52px; color: #140d04; }
+    #post-1 .logo span { color: #f3f1ec; }
+
+    /* POST 2 · carrusel: los trucos */
+    #post-2 { background: var(--bg); padding: 80px 72px; }
+    #post-2 h2 { font-family: var(--serif); font-weight: 400; font-size: 104px; line-height: .98; margin: 28px 0 56px; }
+    #post-2 ol { list-style: none; display: grid; gap: 26px; }
+    #post-2 li { display: grid; grid-template-columns: 110px 1fr; align-items: center; padding: 30px 36px; border: 2px solid rgba(255,255,255,.12); border-radius: 30px; font-size: 40px; line-height: 1.2; }
+    #post-2 li b { font-family: var(--serif); font-weight: 400; font-size: 78px; color: var(--amber); }
+    #post-2 .more { position: absolute; left: 72px; right: 72px; bottom: 72px; display: flex; justify-content: space-between; align-items: center; font-size: 34px; color: var(--muted); }
+    #post-2 .eyebrow { font-size: 26px; }
+    #post-2 .eyebrow::before { width: 44px; }
+
+    /* POST 3 · carrusel: llamada a la acción */
+    #post-3 { background: var(--bg); display: flex; flex-direction: column; justify-content: center; padding: 0 80px; }
+    #post-3 h2 { font-family: var(--serif); font-weight: 400; font-size: 128px; line-height: .95; margin: 36px 0 40px; }
+    #post-3 p { font-size: 40px; color: #cfccc6; max-width: 860px; line-height: 1.35; }
+    #post-3 .cta { margin-top: 64px; display: inline-flex; align-items: center; gap: 22px; padding: 34px 50px; background: var(--amber); color: #140d04; border-radius: 99px; font-size: 44px; font-weight: 600; align-self: flex-start; }
+    #post-3 .foot { position: absolute; left: 80px; right: 80px; bottom: 70px; display: flex; justify-content: space-between; color: var(--muted); }
+    #post-3 .logo { font-size: 52px; color: var(--fg); }
+
+    /* STORY · titular arriba, foto entera (sin cortar cabeza ni pies) y sticker de enlace abajo */
+    #story .top { position: absolute; left: 70px; right: 70px; top: 130px; display: flex; justify-content: space-between; align-items: center; }
+    #story .top .logo { font-size: 54px; color: #140d04; }
+    #story .txt { position: absolute; left: 70px; right: 70px; top: 250px; color: #140d04; text-align: center; }
+    #story h1 { font-family: var(--serif); font-weight: 400; font-size: 128px; line-height: .92; letter-spacing: -.02em; }
+    #story h1 em { font-style: italic; }
+    #story .card { position: absolute; left: 50%; top: 545px; transform: translateX(-50%); height: 1080px; border-radius: 36px; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(60,30,0,.55); }
+    #story .card img { height: 1080px; width: auto; }
+    #story p { position: absolute; left: 70px; right: 70px; top: 1650px; text-align: center; font-size: 38px; color: #140d04; font-weight: 500; }
+    #story .sticker { position: absolute; left: 50%; top: 1735px; transform: translateX(-50%) rotate(-3deg); display: inline-flex; align-items: center; gap: 16px;
+      background: #fff; color: #111; padding: 24px 40px; border-radius: 22px; font-size: 40px; font-weight: 600; box-shadow: 0 20px 50px rgba(60,30,0,.45); white-space: nowrap; }
+    #story .sticker svg { width: 44px; height: 44px; }
+  </style>
+</head>
+<body>
+  <!-- 1 · Post principal (portada del carrusel) -->
+  <div class="piece post wall" id="post-1">
+    <img src="../../img/fotos/jano-1676.jpg" alt="">
+    <div class="fade"></div>
+    <div class="txt ink">
+      <span class="handle">Guía gratis · 7 trucos</span>
+      <h1>Deja de devolver ropa. <em>Acierta a la primera.</em></h1>
+    </div>
+    <p class="logo">jjn.dzz</p>
+    <div class="bottom"><span class="pill">Desliza <b>→</b></span></div>
+  </div>
+
+  <!-- 2 · Carrusel: valor -->
+  <div class="piece post" id="post-2">
+    <span class="eyebrow">Antes de darle a «comprar»</span>
+    <h2>3 de mis 7 trucos para <em class="chrome">acertar con la talla</em></h2>
+    <ol>
+      <li><b>1</b><span>Mide una prenda que ya te queda bien, no a ti.</span></li>
+      <li><b>2</b><span>La tabla de medidas manda, no la talla.</span></li>
+      <li><b>3</b><span>En camisas y chaquetas, los hombros mandan.</span></li>
+    </ol>
+    <div class="more"><span>Los otros 4, en la guía</span><span style="color:var(--amber)">Desliza →</span></div>
+  </div>
+
+  <!-- 3 · Carrusel: llamada a la acción -->
+  <div class="piece post" id="post-3">
+    <span class="tag" style="font-size:24px;padding:14px 24px;align-self:flex-start"><span class="dot"></span> Gratis</span>
+    <h2>Llévate la guía <em class="chrome">completa.</em></h2>
+    <p>Los 7 trucos en tu correo y una videollamada de 20 minutos de regalo para ver qué te favorece a ti.</p>
+    <span class="cta">Enlace en mi bio →</span>
+    <div class="foot"><span class="logo">jjn<span class="amber">.</span>dzz</span><span class="handle" style="align-self:center">Mejórate · Asesoría de imagen</span></div>
+  </div>
+
+  <!-- 4 · Story con sticker de enlace -->
+  <div class="piece story wall" id="story">
+    <div class="top"><span class="logo">jjn.dzz</span><span class="pill" style="background:#140d04;color:#f3f1ec">Guía gratis</span></div>
+    <div class="txt"><h1>Deja de devolver ropa. <em>Acierta a la primera.</em></h1></div>
+    <div class="card"><img src="../../img/fotos/retrato/jano-1676.jpg" alt=""></div>
+    <p>7 trucos para acertar con la ropa online ↓</p>
+    <div class="sticker"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>GUÍA GRATIS</div>
+  </div>
+</body>
+</html>
