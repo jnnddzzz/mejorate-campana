@@ -1,7 +1,7 @@
 # Proyecto 1X02 · «Acierta a la primera» · Preparación de la exposición
 
 Campaña integrada para **Mejórate**, la asesoría de imagen de Jano Arribas (@jjn.dzz).
-Los dos miembros de la pareja deben saberse todo este documento.
+Trabajo individual de **Jano Arribas Díaz**.
 
 ## Resumen en una frase
 Un carrusel de Instagram con la foto de producto lleva a una landing que regala la guía «7 trucos para acertar con la ropa online» a cambio del nombre y el correo; el email de bienvenida entrega la guía y lleva a reservar la videollamada gratis de 20 minutos.
@@ -13,25 +13,25 @@ Un carrusel de Instagram con la foto de producto lleva a una landing que regala 
 | Llamada a la acción | «Enlace en mi bio» / sticker | «Quiero mi guía gratis» | «Abrir mi guía» → «Reservar mi videollamada gratis» |
 | Indicador | CTR ≥ 1,5 % | Conversión ≥ 25 % | Clic a reservar ≥ 20 % |
 
-- **Objetivo:** 150 suscriptores en 4 semanas y que 30 reserven la videollamada gratis.
+- **Objetivo:** 150 suscriptores en 4 semanas y que 20 reserven la videollamada gratis.
 - **Mensaje:** «Deja de devolver ropa. Acierta a la primera.»
 - **Identidad:** negro #060607, ámbar #E1A14A (sacado de la pared de la foto), hueso #F3F1EC; Instrument Serif en cursiva para los titulares, Inter para el texto, JetBrains Mono para las etiquetas. Las mismas tipografías que la web de Mejórate.
 
 ---
 
-## Guion de 4 minutos (repartido entre los dos)
+## Guion de 4 minutos
 
-| Tiempo | Diapositiva | Quién | Qué decir |
-|---|---|---|---|
-| 0:00-0:25 | 1 Portada | A | «Somos ___ y ___. Nuestra campaña es para Mejórate, la asesoría de imagen de @jjn.dzz, y se llama *Acierta a la primera*.» |
-| 0:25-0:55 | 2 Briefing | A | Negocio, público (hombres de 16 a 40 que compran ropa online y la devuelven) y objetivo: 150 suscriptores y 30 reservas en 4 semanas. |
-| 0:55-1:20 | 3 Mensaje e identidad | B | El mismo titular, color ámbar y tipografías en las tres piezas. El ámbar sale de la foto. |
-| 1:20-1:50 | 4 Recorrido | B | Post → enlace en bio/story → landing → email → reserva. Atraer, convertir, fidelizar. |
-| 1:50-2:20 | 5 Fotografía | A | Luz natural, fondo liso naranja, plano entero, tercios. |
-| 2:20-2:50 | 6 Redes | A | Carrusel de 3 + story con sticker, martes y jueves por la noche. |
-| 2:50-3:15 | 7 Landing | B | Una sola acción, 3 datos, pensada para el móvil. |
-| 3:15-3:40 | 8 Email | B | Asunto con su nombre, se envía al momento, cabecera-cuerpo-botón-pie. |
-| 3:40-4:00 | 9-10 Medición y cierre | A | Tres indicadores, uno por pieza, y cerramos: «Un mensaje, tres piezas, un recorrido». |
+| Tiempo | Diapositiva | Qué decir |
+|---|---|---|
+| 0:00-0:25 | 1 Portada | «Soy Jano Arribas. Mi campaña es para Mejórate, la asesoría de imagen de @jjn.dzz, y se llama *Acierta a la primera*.» |
+| 0:25-0:55 | 2 Briefing | Negocio, público (hombres de 16 a 40 que compran ropa online y la devuelven) y objetivo: 150 suscriptores y 20 reservas en 4 semanas. |
+| 0:55-1:20 | 3 Mensaje e identidad | El mismo titular, color ámbar y tipografías en las tres piezas. El ámbar sale de la foto. |
+| 1:20-1:50 | 4 Recorrido | Post → enlace en bio/story → landing → email → reserva. Atraer, convertir, fidelizar. |
+| 1:50-2:20 | 5 Fotografía | Luz natural, fondo liso naranja, plano entero, tercios. |
+| 2:20-2:50 | 6 Redes | Carrusel de 3 + story con sticker, martes y jueves por la noche. |
+| 2:50-3:15 | 7 Landing | Una sola acción, 3 datos, pensada para el móvil. |
+| 3:15-3:40 | 8 Email | Asunto con su nombre, se envía al momento, cabecera-cuerpo-botón-pie. |
+| 3:40-4:00 | 9-10 Medición y cierre | Tres indicadores, uno por pieza, y cerramos: «Un mensaje, tres piezas, un recorrido». |
 
 ---
 
@@ -131,7 +131,23 @@ Una sola: **dejar su nombre y su correo para descargar la guía.**
 | Conversión de la landing | altas ÷ visitas × 100 | ≥ 25 % | Formspree (altas) + analítica web (visitas) |
 | Clic a reservar del email | clics en «Reservar» ÷ emails entregados × 100 | ≥ 20 % | MailerLite / Mailchimp + hoja de reservas (`utm_campaign=acierta`) |
 
-Extra: tasa de apertura del email (≥ 50 %) y el resultado final, **reservas que vienen de la campaña** (objetivo 30).
+Extra: tasa de apertura del email (≥ 50 %) y el resultado final, **reservas que vienen de la campaña** (objetivo 20).
+
+### De dónde salen las cifras
+Son **objetivos** (lo que espero conseguir), no resultados: la campaña aún no se ha lanzado. Salen de un embudo en el que cada paso alimenta al siguiente:
+
+| Paso | Cálculo | Resultado |
+|---|---|---|
+| Alcance en 4 semanas (carrusel + stories) | estimación | 40 000 personas |
+| Clic al enlace (CTR 1,5 %) | 40 000 × 1,5 % | 600 visitas a la landing |
+| Se apuntan (conversión 25 %) | 600 × 25 % | **150 suscriptores** |
+| Clic en «Reservar» del email (20 %) | 150 × 20 % | 30 clics |
+| Terminan la reserva (≈ 2 de cada 3) | 30 × 2/3 | **20 reservas** |
+
+- **CTR 1,5 %:** en Instagram lo normal es entre el 0,5 % y el 2 %; pongo 1,5 % porque el contenido es útil y lleva llamada a la acción clara.
+- **25 % de conversión:** una landing con un regalo gratis y pocos campos suele convertir entre el 20 % y el 40 %.
+- **20 % de clic y 50 % de apertura:** un email de bienvenida es el que más se abre y se pulsa, porque la persona lo acaba de pedir.
+- Si me preguntan: «Cuando lance la campaña compararé estas cifras con los datos reales de Instagram, Formspree y MailerLite, y cambiaré la pieza que se quede corta».
 
 ## Preguntas de seguimiento que pueden caer
 - **¿Y si la gente no abre el email?** Revisar que no caiga en spam, probar otro asunto (prueba A/B) y mandar un recordatorio a los 3 días.

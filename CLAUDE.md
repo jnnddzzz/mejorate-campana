@@ -61,11 +61,11 @@ Hombres de **16 a 40 años**, usuarios de redes sociales, que no saben vestirse 
 - Vista previa privada: https://claude.ai/artifact/2FYycAd2ZJYSmznCAxgCzx
 
 ## Campaña «Acierta a la primera» (Proyecto 1X02, Marketing Digital)
-- Encargo (por parejas): campaña integrada con 3 piezas (redes con foto de producto propia, landing que recoge datos a cambio de algo, email que sigue el recorrido), mismo objetivo, mensaje e identidad; presentación de 8-10 diapositivas con briefing, recorrido, piezas y 2-3 indicadores; exposición de 4 min + 6 de preguntas.
+- Encargo (Jano lo hace **solo**, aunque el enunciado dice por parejas): campaña integrada con 3 piezas (redes con foto de producto propia, landing que recoge datos a cambio de algo, email que sigue el recorrido), mismo objetivo, mensaje e identidad; presentación de 8-10 diapositivas con briefing, recorrido, piezas y 2-3 indicadores; exposición de 4 min + 6 de preguntas.
 - Todo en `campana/` (ver `README.md`). Recorrido: carrusel + story de Instagram → `landing.html` (nombre, correo, qué quiere mejorar + consentimiento) → `email.html` de bienvenida → reserva en la web real (`https://jnnddzzz.github.io/mejorate/#reservar`, con UTM `utm_campaign=acierta`).
 - Regalo: guía «7 trucos para acertar con la ropa online» (`guia.html`). Mensaje: «Deja de devolver ropa. Acierta a la primera.»
 - Foto de producto: `jano-1676` (cuero negro, pared naranja). Acento ámbar `#E1A14A` sacado de la pared. Ojos en el tercio superior, mira a la izquierda (hacia el texto del post).
-- Objetivo: 150 suscriptores en 4 semanas, 30 reservas. KPIs: CTR redes ≥ 1,5 %, conversión landing ≥ 25 %, clic a reservar del email ≥ 20 %.
+- Objetivo: 150 suscriptores en 4 semanas, 20 reservas (embudo: 40 000 alcance × 1,5 % = 600 visitas × 25 % = 150 × 20 % = 30 clics → 20 reservas). KPIs: CTR redes ≥ 1,5 %, conversión landing ≥ 25 %, clic a reservar del email ≥ 20 %.
 - Las altas de la landing van al mismo Formspree (`mjyyzqkr`) con asunto «Nuevo suscriptor (guía)». Si se crea un formulario aparte, cambiar `LANDING.endpoint` en `landing.html`.
 - El email usa imágenes con la URL de GitHub Pages de `mejorate-campana` (activar Pages para que se vean).
 - Imágenes y PDF se regeneran con `node campana/export.js`. Respuestas del banco de preguntas: `campana/PREPARACION-ORAL.md`.
