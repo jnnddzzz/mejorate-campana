@@ -4,7 +4,7 @@
 <p align="center"><b>Proyecto 1X02 · Una campaña, tres piezas</b> · Marketing Digital · IES Las Salinas<br>Jano Arribas Díaz · campaña para <b>Mejórate</b>, la asesoría de imagen de <b>@jjn.dzz</b></p>
 
 <p align="center">
-  <a href="https://jnnddzzz.github.io/mejorate-campana/campana/"><b>👉 Ver la campaña completa (una sola página)</b></a><br>
+  <a href="https://jnnddzzz.github.io/mejorate-campana/campana/"><b>👉 Ver la web de la campaña</b></a><br>
   <a href="campana/presentacion.pdf">Presentación (PDF)</a> · <a href="https://jnnddzzz.github.io/mejorate/">Web de Mejórate</a>
 </p>
 
@@ -28,12 +28,12 @@ Un carrusel de Instagram con la foto de producto lleva a una landing que regala 
 ```
 
 ## Las tres piezas
-Todas se ven y se pueden probar en la página única [`campana/index.html`](campana/index.html). Los archivos de cada una:
+Todo está en una sola web real, [`campana/index.html`](campana/index.html): es la landing de la guía y, en la misma página, enseña el correo que llega y las publicaciones de Instagram de las que viene el usuario. Los archivos de cada pieza:
 
 | Pieza | Qué es | Archivo |
 |---|---|---|
 | 1 · Redes sociales | Simulación en Instagram: carrusel 4:5 (3 imágenes), story 9:16 con sticker de enlace, bio y texto del post | [`campana/redes/`](campana/redes) |
-| 2 · Landing page | Pide nombre, correo y qué quiere mejorar (con consentimiento) a cambio de la guía. Pensada para móvil | [`campana/landing.html`](campana/landing.html) |
+| 2 · Landing page | Pide nombre, correo y qué quiere mejorar (con consentimiento) a cambio de la guía. Pensada para móvil | [`campana/index.html`](campana/index.html) (`landing.html` redirige aquí) |
 | 3 · Email marketing | Bienvenida automática: cabecera, cuerpo, botón y pie. Asunto y preheader personalizados | [`campana/email.html`](campana/email.html) · plantilla: [`email-plantilla.html`](campana/email-plantilla.html) |
 | El regalo | Guía de 7 trucos (se puede guardar en PDF) | [`campana/guia.html`](campana/guia.html) |
 
@@ -50,7 +50,7 @@ Embudo: 40 000 de alcance × 1,5 % = 600 visitas × 25 % = **150 suscriptores** 
 | Archivo | Qué es |
 |---|---|
 | `campana/presentacion.pdf` · `.html` | Presentación de 10 diapositivas (en la web: flechas para pasar, F pantalla completa) |
-| `campana/index.html` | **La página única** con todo el proyecto en el orden del enunciado |
+| `campana/index.html` | **La web de la campaña**: landing con formulario, cómo funciona, correo de bienvenida, Instagram, quién soy, preguntas y privacidad |
 | `campana/parte-oral.pdf` · `PREPARACION-ORAL.md` | Parte oral: guion de 4 minutos y respuestas a las 12 preguntas del banco |
 | `campana/COMO-ENTREGAR.md` | Paso a paso: qué entregar y dónde está cada cosa |
 | `campana/img/` | Simulaciones en el móvil y capturas para la presentación |

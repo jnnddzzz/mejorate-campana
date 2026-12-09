@@ -3,294 +3,340 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Acierta a la primera · Proyecto 1X02 · Campaña de Mejórate (jjn.dzz)</title>
-  <meta name="description" content="Proyecto 1X02 · Una campaña, tres piezas. Campaña integrada de Mejórate, la asesoría de imagen de @jjn.dzz: Instagram, landing page y email marketing en una sola página.">
+  <title>Deja de devolver ropa · Guía gratis · jjn.dzz</title>
+  <meta name="description" content="Descarga gratis la guía de Jano (jjn.dzz): 7 trucos para acertar con la talla y el corte cuando compras ropa online. Deja de devolver ropa.">
   <meta name="theme-color" content="#060607">
+  <meta property="og:title" content="Deja de devolver ropa · Guía gratis de jjn.dzz">
+  <meta property="og:description" content="7 trucos para acertar a la primera cuando compras ropa online.">
+  <meta property="og:image" content="https://jnnddzzz.github.io/mejorate-campana/img/fotos/retrato/jano-1676.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-style='italic' font-size='40' fill='%23e1a14a'%3Ej%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="campana.css">
   <style>
-    /* Página única del Proyecto 1X02: todo lo que pide el enunciado, en orden, con las piezas funcionando dentro. */
-    html { scroll-behavior: smooth; scroll-padding-top: 70px; }
-    body { overflow-x: clip; }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 max(18px, 4vw); }
-    section.block { padding: clamp(64px, 9vw, 120px) 0; border-top: 1px solid var(--line); }
-    .num { font-family: var(--mono); font-size: 13px; color: var(--amber); letter-spacing: .14em; }
-    h2.title { font-family: var(--serif); font-weight: 400; font-size: clamp(42px, 7vw, 84px); line-height: 1; letter-spacing: -.015em; margin: 14px 0 18px; }
-    .lead { color: var(--muted); font-size: clamp(16px, 1.6vw, 19px); max-width: 44em; }
-    .lead b { color: var(--fg); font-weight: 600; }
-    .req { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 8px 14px; border-radius: 12px; background: var(--amber-soft); border: 1px solid rgba(225,161,74,.35); font-size: 13.5px; color: #f1d7ae; }
-    .req::before { content: "✓"; color: var(--amber); font-weight: 700; }
-    .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
-    .card h3 { font-family: var(--mono); font-weight: 500; font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--amber); margin-bottom: 12px; }
-    .card p, .card li { font-size: 15.5px; color: #d9d5ce; }
-    .card p + p { margin-top: 10px; }
-    .card ul { list-style: none; display: grid; gap: 8px; }
-    .card li::before { content: "— "; color: var(--amber); }
-    .card b { color: var(--fg); }
-    .grid3 { display: grid; gap: 14px; margin-top: 34px; }
-    .grid2 { display: grid; gap: 14px; }
-    @media (min-width: 820px) { .grid3 { grid-template-columns: repeat(3, 1fr); } .grid2 { grid-template-columns: 1fr 1fr; } }
+    body { padding-bottom: env(safe-area-inset-bottom); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 max(18px, 4vw); }
+    .top { display: flex; justify-content: space-between; align-items: center; padding-top: 18px; padding-bottom: 18px; }
+    .top small { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 
-    /* NAV */
-    .bar { position: sticky; top: 0; z-index: 20; background: rgba(6,6,7,.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
-    .bar .wrap { display: flex; align-items: center; gap: 22px; height: 60px; }
-    .bar nav { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; flex: 1; }
-    .bar nav::-webkit-scrollbar { display: none; }
-    .bar nav a { flex: none; text-decoration: none; font-size: 13.5px; color: var(--muted); padding: 7px 11px; border-radius: 99px; }
-    .bar nav a.on { color: #120c04; background: var(--amber); }
+    .hero { display: grid; gap: 22px; padding-top: 8px; padding-bottom: 40px; }
+    .hero h1 { font-size: clamp(46px, 12.5vw, 92px); margin: 14px 0 14px; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 34em; }
+    .lead strong { color: var(--fg); font-weight: 600; }
 
-    /* HERO */
-    .hero { padding: clamp(40px, 7vw, 90px) 0 clamp(50px, 7vw, 90px); display: grid; gap: 34px; align-items: center; }
-    .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(56px, 11vw, 140px); line-height: .9; letter-spacing: -.02em; margin: 18px 0 22px; }
-    .hero h1 em { display: block; }
-    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
-    .meta span { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; padding: 7px 12px; border: 1px solid var(--line-strong); border-radius: 99px; color: var(--muted); }
-    .hero-photo { justify-self: center; width: min(320px, 70vw); aspect-ratio: 770 / 1400; border-radius: 26px; overflow: hidden; box-shadow: 0 40px 90px -40px rgba(225,161,74,.55); }
-    .hero-photo img { width: 100%; height: 100%; }
-    @media (min-width: 900px) { .hero { grid-template-columns: 1.4fr .8fr; } }
-    .index { display: grid; gap: 8px; margin-top: 30px; counter-reset: i; }
-    @media (min-width: 700px) { .index { grid-template-columns: 1fr 1fr; } }
-    .index a { counter-increment: i; display: flex; gap: 12px; align-items: baseline; text-decoration: none; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; font-size: 15px; transition: border-color .2s; }
-    .index a::before { content: counter(i, decimal-leading-zero); font-family: var(--mono); font-size: 12px; color: var(--amber); }
-    .index a:hover { border-color: var(--amber); }
+    /* Foto + qué incluye: en el móvil van lado a lado para que el formulario quede cerca */
+    .proof { display: grid; grid-template-columns: 40% 1fr; gap: 16px; align-items: center; }
+    .photo { aspect-ratio: 770 / 1400; border-radius: 16px; overflow: hidden; background: #d99a47; position: relative; }
+    .photo img { width: 100%; height: 100%; }
+    .photo figcaption { position: absolute; left: 8px; bottom: 8px; font-family: var(--mono); font-size: 10px; letter-spacing: .08em;
+      background: rgba(0,0,0,.55); padding: 4px 8px; border-radius: 99px; backdrop-filter: blur(6px); }
+    .includes { list-style: none; display: grid; gap: 12px; }
+    .includes li { display: grid; grid-template-columns: 26px 1fr; gap: 8px; font-size: 15px; line-height: 1.35; }
+    .includes b { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1; color: var(--amber); }
 
-    /* MEJÓRATE → CAMPAÑA */
-    .relation { display: grid; gap: 14px; margin-top: 34px; }
-    @media (min-width: 900px) { .relation { grid-template-columns: 1fr auto 1fr; align-items: stretch; } }
-    .relation .arrow { display: grid; place-items: center; font-size: 34px; color: var(--amber); }
-    .relation .card.hl { border-color: rgba(225,161,74,.45); background: #17120b; }
+    /* Formulario */
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; box-shadow: 0 30px 80px -40px rgba(225,161,74,.35); scroll-margin-top: 16px; }
+    .card h2 { font-size: 34px; margin: 10px 0 6px; }
+    .card p.sub { color: var(--muted); font-size: 15px; margin-bottom: 18px; }
+    .field { margin-bottom: 14px; }
+    .field label, .field .label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 7px; }
+    .input { width: 100%; height: 56px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--line-strong); background: #0a0a0b; font-size: 17px; }
+    .input:focus { outline: none; border-color: var(--amber); box-shadow: 0 0 0 4px var(--amber-soft); }
+    .input.bad { border-color: var(--error); }
+    .hint { font-size: 13px; margin-top: 6px; color: var(--muted); min-height: 1em; }
+    .hint.bad { color: var(--error); }
+    .hint button { background: none; border: 0; color: var(--amber); text-decoration: underline; cursor: pointer; font-size: 13px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { position: relative; }
+    .chip input { position: absolute; opacity: 0; inset: 0; }
+    .chip span { display: inline-flex; align-items: center; min-height: 46px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--line-strong); font-size: 15px; cursor: pointer; transition: .15s; }
+    .chip input:checked + span { background: var(--amber); border-color: var(--amber); color: #120c04; font-weight: 600; }
+    .chip input:focus-visible + span { outline: 2px solid var(--amber); outline-offset: 2px; }
+    .consent { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; font-size: 13.5px; color: var(--muted); margin: 6px 0 18px; cursor: pointer; }
+    .consent input { width: 22px; height: 22px; accent-color: var(--amber); margin-top: 1px; }
+    .card .btn { width: 100%; }
+    .small-print { font-size: 12.5px; color: var(--faint); text-align: center; margin-top: 12px; }
+    .err { color: var(--error); font-size: 14px; margin-top: 10px; text-align: center; }
 
-    /* IDENTIDAD */
-    .sw { display: flex; gap: 12px; margin: 6px 0 12px; }
-    .sw div { flex: 1; }
-    .sw i { display: block; height: 70px; border-radius: 14px; border: 1px solid var(--line); margin-bottom: 6px; }
-    .sw span { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+    .done { text-align: center; padding: 10px 0; }
+    .done .check { width: 64px; height: 64px; border-radius: 50%; background: var(--amber); color: #120c04; display: grid; place-items: center; font-size: 32px; margin: 0 auto 14px; }
+    .done .btn { margin-top: 10px; }
 
-    /* RECORRIDO */
-    .flow { display: grid; gap: 12px; margin-top: 34px; }
-    @media (min-width: 980px) { .flow { grid-template-columns: repeat(5, 1fr); } }
-    .step { position: relative; display: grid; grid-template-columns: 92px 1fr; gap: 14px; align-items: center; padding: 14px; border: 1px solid var(--line); background: var(--panel); border-radius: 18px; text-decoration: none; transition: border-color .2s, transform .2s; }
-    .step:hover { border-color: var(--amber); transform: translateY(-2px); }
-    .step img { width: 92px; height: 140px; object-fit: cover; object-position: top; border-radius: 12px; border: 1px solid var(--line); }
-    .step small { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--amber); }
-    .step b { display: block; font-size: 17px; margin: 4px 0; }
-    .step p { font-size: 14px; color: var(--muted); line-height: 1.4; }
-    .step.goal { background: var(--amber); border-color: var(--amber); color: #140d04; }
-    .step.goal small, .step.goal p { color: #3a2808; }
-    @media (min-width: 980px) {
-      .step { grid-template-columns: 1fr; align-content: start; }
-      .step img { width: 100%; height: 230px; }
-      .step:not(.goal)::after { content: "→"; position: absolute; right: -11px; top: 110px; color: var(--amber); font-size: 18px; z-index: 2; }
-    }
+    /* Qué hay dentro */
+    .inside { padding: 48px 0 30px; border-top: 1px solid var(--line); }
+    .inside h2 { font-size: clamp(36px, 8vw, 56px); margin: 12px 0 22px; }
+    .tips { list-style: none; display: grid; gap: 10px; counter-reset: t; }
+    .tips li { counter-increment: t; display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.02); }
+    .tips li::before { content: counter(t, decimal-leading-zero); font-family: var(--mono); color: var(--amber); font-size: 14px; }
+    .tips li.locked { color: var(--faint); }
+    .tips li.locked span { filter: blur(4px); user-select: none; }
+    .after { margin: 26px 0 10px; padding: 20px; border-radius: var(--radius); background: var(--amber-soft); border: 1px solid rgba(225,161,74,.35); }
+    .after p { font-size: 16px; }
+    .after strong { color: var(--amber); }
 
-    /* FOTO */
-    .photo-grid { display: grid; gap: 26px; margin-top: 34px; align-items: start; }
-    @media (min-width: 900px) { .photo-grid { grid-template-columns: 380px 1fr; } }
-    .thirds { position: relative; aspect-ratio: 765 / 1400; border-radius: 20px; overflow: hidden; max-width: 380px; }
-    .thirds img { width: 100%; height: 100%; }
-    .thirds .g { position: absolute; inset: 0; opacity: 0; transition: opacity .35s;
-      background:
-        linear-gradient(90deg, transparent calc(33.33% - 1px), rgba(255,255,255,.85) calc(33.33% - 1px), rgba(255,255,255,.85) calc(33.33% + 1px), transparent calc(33.33% + 1px), transparent calc(66.66% - 1px), rgba(255,255,255,.85) calc(66.66% - 1px), rgba(255,255,255,.85) calc(66.66% + 1px), transparent calc(66.66% + 1px)),
-        linear-gradient(180deg, transparent calc(33.33% - 1px), rgba(255,255,255,.85) calc(33.33% - 1px), rgba(255,255,255,.85) calc(33.33% + 1px), transparent calc(33.33% + 1px), transparent calc(66.66% - 1px), rgba(255,255,255,.85) calc(66.66% - 1px), rgba(255,255,255,.85) calc(66.66% + 1px), transparent calc(66.66% + 1px)); }
-    .thirds.show .g { opacity: 1; }
-    .toggle { margin-top: 12px; min-height: 44px; font-size: 14px; padding: 0 18px; }
-
-    /* MÓVILES */
-    .phones { display: flex; gap: 22px; overflow-x: auto; padding: 6px 2px 18px; scroll-snap-type: x mandatory; margin-top: 34px; }
-    .phones figure { flex: none; scroll-snap-align: center; }
-    .phones figcaption { font-family: var(--mono); font-size: 12px; color: var(--amber); text-align: center; margin-top: 12px; letter-spacing: .06em; text-transform: uppercase; }
-    .phone { width: 300px; height: 649px; border-radius: 42px; border: 9px solid #1d1d20; background: #000; overflow: hidden; position: relative; box-shadow: 0 40px 80px -40px rgba(0,0,0,.9); }
-    .phone > img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-    .phone iframe { width: 390px; height: 844px; border: 0; transform: scale(.7231); transform-origin: 0 0; background: #060607; }
-    .cap-live { text-align: center; margin-top: 12px; font-size: 13px; color: var(--muted); }
-    .live { font-family: var(--mono); font-size: 10px; letter-spacing: .1em; background: var(--amber); color: #120c04; padding: 3px 9px; border-radius: 99px; }
-
-    /* Post interactivo (carrusel que se desliza) */
-    .ig { height: 100%; color: #f5f5f5; font-family: Inter, system-ui, sans-serif; font-size: 12.5px; display: flex; flex-direction: column; }
-    .ig .st { height: 30px; display: flex; justify-content: space-between; align-items: center; padding: 0 18px; font-size: 11px; font-weight: 600; }
-    .ig .hd { display: flex; align-items: center; gap: 8px; padding: 6px 10px; }
-    .ig .av { width: 28px; height: 28px; border-radius: 50%; background: #111113; border: 1.5px solid #e1a14a; display: grid; place-items: center; font-family: var(--serif); font-style: italic; color: #e1a14a; font-size: 17px; }
-    .ig .hd b { font-size: 12.5px; } .ig .hd small { display: block; color: #a8a8a8; font-size: 10.5px; }
-    .ig .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-    .ig .slides::-webkit-scrollbar { display: none; }
-    .ig .slides img { flex: none; width: 282px; height: 352.5px; scroll-snap-align: start; }
-    .ig .acts { display: flex; gap: 12px; padding: 8px 10px 4px; align-items: center; font-size: 17px; }
-    .ig .dots { display: flex; gap: 3px; margin: 0 auto; }
-    .ig .dots i { width: 5px; height: 5px; border-radius: 50%; background: #555; }
-    .ig .dots i.on { background: #e1a14a; }
-    .ig .cap { padding: 2px 10px; line-height: 1.38; }
-    .ig .cap .m { color: #a8a8a8; } .ig .cap .l { color: #e0f1ff; }
-    .ig .count { position: absolute; right: 10px; top: 86px; background: rgba(0,0,0,.6); border-radius: 99px; font-size: 10.5px; padding: 2px 8px; }
-    .swipe-hint { font-family: var(--mono); font-size: 11px; color: var(--muted); text-align: center; margin-top: 6px; }
-
-    .copy { white-space: pre-line; font-size: 14.5px; line-height: 1.55; background: #0a0a0b; border: 1px solid var(--line); border-radius: 12px; padding: 14px; color: #e6e2db; }
-    code { font-family: var(--mono); font-size: 12.5px; color: var(--amber); word-break: break-all; }
-
-    .split { display: grid; gap: 26px; margin-top: 34px; align-items: start; justify-items: center; }
-    .split > .grid2 { width: 100%; }
-    @media (min-width: 900px) { .split { grid-template-columns: auto 1fr; justify-items: stretch; } }
-    .mailbox > figure { justify-self: center; }
-    /* Email */
-    .mailbox { margin-top: 34px; display: grid; gap: 22px; align-items: start; }
-    @media (min-width: 1000px) { .mailbox { grid-template-columns: auto 1fr; } }
-    .client { border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: #0d0d0f; }
-    .client .top { display: flex; gap: 10px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: 14px; }
-    .client .top .av { width: 34px; height: 34px; border-radius: 50%; background: #111113; border: 1px solid #333; display: grid; place-items: center; font-family: var(--serif); font-style: italic; color: var(--amber); font-size: 20px; flex: none; }
-    .client .top small { display: block; color: var(--muted); font-size: 12.5px; }
-    .client iframe { width: 100%; height: 760px; border: 0; display: block; background: #060607; }
-
-    /* KPIs */
-    .kpi .n { font-family: var(--serif); font-size: clamp(56px, 7vw, 84px); line-height: 1; color: var(--amber); margin: 4px 0 10px; }
-    .kpi .f { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 12px; line-height: 1.6; }
-    .funnel { margin-top: 26px; display: grid; gap: 6px; }
-    .funnel div { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 14px; background: linear-gradient(90deg, rgba(225,161,74,.22), rgba(225,161,74,.05)); border: 1px solid rgba(225,161,74,.25); font-size: 15px; }
-    .funnel b { font-family: var(--serif); font-weight: 400; font-size: 30px; color: var(--fg); }
-    .funnel span { color: var(--muted); font-size: 13.5px; }
-    @media (max-width: 700px) { .funnel div { margin-left: 0 !important; } .funnel b { font-size: 24px; white-space: nowrap; } }
-
-    /* Presentación */
-    .deck { margin-top: 34px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16 / 9; background: #000; }
-    .deck iframe { width: 100%; height: 100%; border: 0; display: block; }
-    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-    .actions .btn { min-height: 48px; font-size: 15px; }
-
-    footer { padding: 50px 0 70px; border-top: 1px solid var(--line); color: var(--faint); font-size: 13.5px; }
+    footer { padding: 30px 0 110px; color: var(--faint); font-size: 13px; border-top: 1px solid var(--line); margin-top: 30px; }
     footer a { color: var(--muted); }
+
+    /* Botón fijo en el móvil: solo aparece cuando el formulario no está a la vista */
+    .sticky { position: fixed; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 10; transition: transform .3s, opacity .3s; }
+    .sticky.off { transform: translateY(140%); opacity: 0; pointer-events: none; }
+    .sticky .btn { width: 100%; }
+
+    @media (min-width: 900px) {
+      .hero { grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: start; padding-top: 30px; padding-bottom: 70px; }
+      .hero-text, .proof { grid-column: 1; }
+      .card { grid-row: 1 / span 2; }
+      .card { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 24px; padding: 30px; }
+      .proof { grid-template-columns: 220px 1fr; gap: 26px; }
+      .sticky { display: none; }
+      .tips { grid-template-columns: 1fr 1fr; }
+    }
+  
+    .slides img, .story img, .mail-body img { height: auto; }
+    /* Barra superior */
+    .top nav { display: flex; gap: 18px; align-items: center; }
+    .top nav a { font-size: 14px; color: var(--muted); text-decoration: none; }
+    .top nav a:hover { color: var(--fg); }
+    .top nav .btn { min-height: 40px; padding: 0 16px; font-size: 14px; color: var(--fg); }
+    .top nav .hide-m { display: none; }
+    @media (min-width: 900px) { .top nav .hide-m { display: inline; } }
+
+    section.blk { padding: 56px 0; border-top: 1px solid var(--line); }
+    section.blk h2.t { font-size: clamp(38px, 8.5vw, 62px); margin: 12px 0 14px; }
+    section.blk p.intro { color: var(--muted); font-size: 17px; max-width: 36em; margin-bottom: 26px; }
+
+    /* Cómo funciona */
+    .steps { list-style: none; display: grid; gap: 12px; }
+    .steps li { padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(255,255,255,.02); }
+    .steps b { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; color: var(--amber); display: block; margin-bottom: 6px; }
+    .steps h3 { font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.1; margin-bottom: 6px; }
+    .steps p { color: var(--muted); font-size: 15px; }
+    @media (min-width: 900px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+
+    /* Correo de bienvenida */
+    .mail { max-width: 720px; border: 1px solid var(--line-strong); border-radius: var(--radius); overflow: hidden; background: #0c0c0e; }
+    .mail-hd { display: grid; grid-template-columns: 42px 1fr auto; gap: 12px; align-items: center; padding: 16px 18px; border-bottom: 1px solid var(--line); }
+    .av { width: 42px; height: 42px; border-radius: 50%; background: #1a1a1d; border: 1px solid var(--amber); display: grid; place-items: center; font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--amber); }
+    .mail-hd strong { display: block; font-size: 15px; }
+    .mail-hd span, .mail-hd time { font-size: 13px; color: var(--muted); }
+    .mail-subj { padding: 14px 18px 16px; border-bottom: 1px solid var(--line); }
+    .mail-subj p { font-size: 17px; font-weight: 600; }
+    .mail-subj small { color: var(--muted); font-size: 14px; }
+    .mail-body { position: relative; max-height: 560px; overflow: hidden; background: #060607; transition: max-height .6s ease; }
+    .mail-body img { width: 100%; max-width: 680px; margin: 0 auto; }
+    .mail-body::after { content: ""; position: absolute; inset: auto 0 0; height: 160px; background: linear-gradient(transparent, #060607); pointer-events: none; transition: opacity .3s; }
+    .mail.open .mail-body { max-height: 3000px; }
+    .mail.open .mail-body::after { opacity: 0; }
+    .mail-more { display: block; width: 100%; padding: 16px; background: #0c0c0e; border: 0; border-top: 1px solid var(--line); color: var(--amber); font-weight: 600; cursor: pointer; }
+
+    /* Instagram */
+    .ig-wrap { display: grid; gap: 20px; align-items: start; }
+    .ig { max-width: 420px; width: 100%; border: 1px solid var(--line-strong); border-radius: 14px; background: #000; overflow: hidden; }
+    .ig-hd { display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
+    .ig-hd .av { width: 34px; height: 34px; font-size: 18px; }
+    .ig-hd strong { font-size: 14px; display: block; line-height: 1.2; }
+    .ig-hd small { font-size: 12px; color: var(--muted); }
+    .ig-hd a { margin-left: auto; font-size: 13px; font-weight: 600; color: #fff; background: #0095f6; padding: 6px 14px; border-radius: 8px; text-decoration: none; }
+    .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; aspect-ratio: 4 / 5; cursor: grab; }
+    .slides::-webkit-scrollbar { display: none; }
+    .slides img { flex: 0 0 100%; width: 100%; height: 100% !important; object-fit: contain; scroll-snap-align: start; user-select: none; -webkit-user-drag: none; }
+    .ig-media { position: relative; }
+    .ig-count { position: absolute; top: 12px; right: 12px; font-size: 12px; background: rgba(0,0,0,.65); padding: 3px 9px; border-radius: 99px; }
+    .ig-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(255,255,255,.85); color: #000; cursor: pointer; font-size: 15px; }
+    .ig-arrow.prev { left: 10px; } .ig-arrow.next { right: 10px; }
+    .ig-arrow[hidden] { display: none; }
+    .ig-acts { display: flex; align-items: center; gap: 14px; padding: 10px 14px 4px; font-size: 22px; }
+    .ig-acts svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 1.8; }
+    .dots { display: flex; gap: 4px; margin: 0 auto; }
+    .dots i { width: 6px; height: 6px; border-radius: 50%; background: #555; }
+    .dots i.on { background: #0095f6; }
+    .ig-cap { padding: 6px 14px 14px; font-size: 14px; line-height: 1.45; white-space: pre-line; }
+    .ig-cap .rest { display: none; }
+    .ig-cap.open .rest { display: inline; }
+    .ig-cap button { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 14px; }
+    .ig-cap .tagz { color: #e0f1ff; }
+    .ig-foot { padding: 0 14px 14px; font-size: 13px; }
+    .ig-foot a { color: var(--muted); }
+    .story { width: 100%; max-width: 260px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line-strong); position: relative; }
+    .story img { width: 100%; }
+    .story .bar { position: absolute; top: 8px; left: 8px; right: 8px; height: 2px; border-radius: 2px; background: rgba(255,255,255,.35); overflow: hidden; }
+    .story .bar::after { content: ""; position: absolute; inset: 0; background: #fff; transform-origin: left; animation: st 6s linear infinite; }
+    @keyframes st { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .side h3 { font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.1; margin: 0 0 8px; }
+    .side p { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
+    .side .story { margin-bottom: 14px; }
+    @media (min-width: 900px) { .ig-wrap { grid-template-columns: 420px 1fr; gap: 48px; } }
+
+    /* Sobre mí */
+    .me { display: grid; grid-template-columns: 38% 1fr; gap: 18px; align-items: center; }
+    .me figure { aspect-ratio: 770 / 1400; border-radius: 16px; overflow: hidden; background: #3a2618; }
+    .me figure img { width: 100%; height: 100%; }
+    .me p { color: var(--muted); font-size: 16px; margin-bottom: 12px; }
+    .me p strong { color: var(--fg); }
+    .me ul { list-style: none; display: grid; gap: 6px; font-size: 15px; }
+    .me ul li::before { content: "— "; color: var(--amber); }
+    @media (min-width: 900px) { .me { grid-template-columns: 300px 1fr; gap: 48px; } .me p { font-size: 18px; } }
+
+    /* CTA final */
+    .final { text-align: center; padding: 64px 0; border-top: 1px solid var(--line); }
+    .final h2 { font-size: clamp(40px, 9vw, 72px); margin: 12px 0 14px; }
+    .final p { color: var(--muted); max-width: 32em; margin: 0 auto 24px; font-size: 17px; }
+    .final .row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+    /* Preguntas */
+    .faq { max-width: 760px; }
+    .faq details { border-bottom: 1px solid var(--line); }
+    .faq summary { list-style: none; cursor: pointer; padding: 18px 34px 18px 0; font-size: 17px; font-weight: 500; position: relative; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font-size: 24px; color: var(--amber); transition: transform .2s; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p { color: var(--muted); padding: 0 0 18px; font-size: 15.5px; }
+    footer h3 { font-size: 14px; color: var(--fg); margin-bottom: 6px; }
   </style>
 </head>
 <body>
-  <div class="bar">
-    <div class="wrap">
-      <a class="logo" href="#inicio">jjn<span>.</span>dzz</a>
-      <nav aria-label="Secciones">
-        <a href="#briefing">Briefing</a><a href="#mejorate">Mejórate</a><a href="#identidad">Identidad</a><a href="#recorrido">Recorrido</a>
-        <a href="#foto">Foto</a><a href="#redes">Redes</a><a href="#landing">Landing</a><a href="#email">Email</a><a href="#medicion">Medición</a><a href="#presentacion">Presentación</a>
-      </nav>
-    </div>
-  </div>
-
-  <header class="wrap hero" id="inicio">
-    <div>
-      <span class="eyebrow">Marketing Digital · Proyecto 1X02 · Una campaña, tres piezas</span>
-      <h1>Deja de devolver ropa. <em class="chrome">Acierta a la primera.</em></h1>
-      <p class="lead">Campaña integrada para <b>Mejórate</b>, mi asesoría de imagen (<b>@jjn.dzz</b>). Tres piezas que forman <b>un único recorrido</b>: una publicación de Instagram con foto de producto propia lleva a una landing que regala una guía a cambio del correo, y el email de bienvenida continúa hasta la reserva en la web de Mejórate.</p>
-      <div class="meta"><span>Jano Arribas Díaz</span><span>IES Las Salinas</span><span>Redes · Landing · Email</span></div>
-      <nav class="index" aria-label="Índice">
-        <a href="#briefing">Briefing: negocio, público y objetivo</a>
-        <a href="#recorrido">Esquema del recorrido</a>
-        <a href="#foto">Fotografía de producto</a>
-        <a href="#redes">Pieza 1 · Redes sociales</a>
-        <a href="#landing">Pieza 2 · Landing page</a>
-        <a href="#email">Pieza 3 · Email marketing</a>
-        <a href="#medicion">Cómo se mide (3 indicadores)</a>
-        <a href="#presentacion">Presentación (10 diapositivas)</a>
-      </nav>
-    </div>
-    <figure class="hero-photo"><img src="../img/fotos/retrato/jano-1676.jpg" alt="Foto de producto: Jano con camisa de cuero negro frente a una pared naranja" width="770" height="1400"></figure>
+  <header class="wrap top">
+    <a class="logo" href="https://jnnddzzz.github.io/mejorate/" aria-label="jjn.dzz · Mejórate">jjn<span>.</span>dzz</a>
+    <nav aria-label="Secciones">
+      <a class="hide-m" href="#como">Cómo funciona</a>
+      <a class="hide-m" href="#correo">Qué te llega</a>
+      <a class="hide-m" href="#instagram">Instagram</a>
+      <a class="hide-m" href="#preguntas">Preguntas</a>
+      <a class="btn btn-ghost" href="#form-card">Guía gratis</a>
+    </nav>
   </header>
 
-  <main>
-    <!-- 01 · BRIEFING -->
-    <section class="block" id="briefing"><div class="wrap">
-      <span class="num">01 · BRIEFING</span>
-      <h2 class="title">Negocio, público y <em class="chrome">objetivo.</em></h2>
-      <div class="grid3">
-        <div class="card"><h3>Negocio</h3><p><b>Mejórate</b> es mi asesoría de imagen masculina: ropa, colorimetría y barbería, online o en persona en Cádiz.</p><p>Vendo mi tiempo. La puerta de entrada es una <b>videollamada gratis de 20 minutos</b> que se reserva en la web.</p></div>
-        <div class="card"><h3>Público</h3><p><b>Hombres de 16 a 40 años</b> que viven en Instagram y TikTok y compran ropa online.</p><p>Su problema: piden su talla de siempre, no les queda bien y la devuelven. No saben qué les favorece.</p></div>
-        <div class="card"><h3>Objetivo</h3><p style="font-family:var(--serif);font-size:30px;line-height:1.1;color:var(--fg)">150 suscriptores y <span class="amber">20 reservas</span> en 4 semanas.</p><p>Captar correos con una guía gratis y convertir parte de ellos en reservas de la videollamada.</p></div>
-      </div>
-      <p class="req">Requisito: negocio, producto o servicio de libre elección (real)</p>
-    </div></section>
+  <main class="wrap hero">
+    <div class="hero-text">
+      <span class="tag"><span class="dot"></span> Guía gratis · 7 trucos</span>
+      <h1 class="serif">Deja de devolver ropa. <em class="chrome">Acierta a la primera.</em></h1>
+      <p class="lead">Te mando gratis mi guía con <strong>7 trucos para acertar con la talla y el corte</strong> cuando compras ropa online. La moda no tiene reglas, pero tu cuerpo sí tiene medidas.</p>
+    </div>
 
-    <!-- 02 · RELACIÓN CON MEJÓRATE -->
-    <section class="block" id="mejorate"><div class="wrap">
-      <span class="num">02 · DE LA WEB A LA CAMPAÑA</span>
-      <h2 class="title">Mejórate ya existía. <em class="chrome">La campaña le trae gente.</em></h2>
-      <p class="lead">La web de Mejórate es un portal para reservar la videollamada gratis, pero solo llega quien ya me conoce. La campaña añade lo que faltaba antes de la reserva: <b>atraer</b> desde Instagram y <b>captar el contacto</b> de quien aún no está listo para reservar.</p>
-      <div class="relation">
-        <div class="card"><h3>Lo que ya tenía</h3><ul><li>Web de Mejórate con calendario de reservas.</li><li>Mi marca: jjn.dzz, oscura, cursiva cromada, tono cercano.</li><li>Fotos de mis looks.</li><li>Comunidad en Instagram y TikTok.</li></ul></div>
-        <div class="arrow" aria-hidden="true">→</div>
-        <div class="card hl"><h3>Lo que añade la campaña</h3><ul><li>Publicación en Instagram con foto de producto.</li><li>Landing con un regalo: la guía «7 trucos».</li><li>Email de bienvenida automático.</li><li>Medición con UTM: sé de dónde viene cada reserva.</li></ul></div>
-      </div>
-      <div class="actions"><a class="btn btn-ghost" href="https://jnnddzzz.github.io/mejorate/" target="_blank" rel="noopener">Abrir la web de Mejórate ↗</a></div>
-    </div></section>
+    <div class="proof">
+      <figure class="photo">
+        <img src="../img/fotos/retrato/jano-1676.jpg" alt="Jano con camisa de cuero negro, camiseta blanca y vaquero negro recto frente a una pared naranja" width="770" height="1400">
+        <figcaption>@jjn.dzz</figcaption>
+      </figure>
+      <ul class="includes">
+        <li><b>1</b><span>Cómo medirte en 2 minutos con una prenda que ya te queda bien.</span></li>
+        <li><b>2</b><span>Qué mirar en la ficha: corte, tejido y la talla del modelo.</span></li>
+        <li><b>3</b><span>El truco de los hombros y el largo de pierna.</span></li>
+      </ul>
+    </div>
+    <section class="card" id="form-card" aria-labelledby="form-title">
+      <form id="lead-form" novalidate>
+        <span class="eyebrow">Te la envío al correo</span>
+        <h2 class="serif" id="form-title">¿Dónde te mando <em class="chrome">la guía?</em></h2>
+        <p class="sub">Solo 3 datos. Tardas 20 segundos.</p>
 
-    <!-- 03 · IDENTIDAD -->
-    <section class="block" id="identidad"><div class="wrap">
-      <span class="num">03 · MISMO OBJETIVO, MENSAJE E IDENTIDAD</span>
-      <h2 class="title">Un mensaje. <em class="chrome">Una identidad.</em></h2>
-      <div class="grid3">
-        <div class="card"><h3>Mensaje (en las 3 piezas)</h3><p style="font-family:var(--serif);font-size:30px;line-height:1.08;color:var(--fg)">«Deja de devolver ropa. <i class="amber">Acierta a la primera.</i>»</p><p>Promesa: 7 trucos gratis y una videollamada de 20 minutos. Tono de tú: «la moda no tiene reglas».</p></div>
-        <div class="card"><h3>Color</h3><div class="sw"><div><i style="background:#060607"></i><span>#060607</span></div><div><i style="background:#e1a14a"></i><span>#E1A14A</span></div><div><i style="background:#f3f1ec"></i><span>#F3F1EC</span></div></div><p>Negro y hueso, como la web de Mejórate. El <b>ámbar</b> sale de la pared de la foto y es siempre el color de la acción (botones).</p></div>
-        <div class="card"><h3>Tipografía</h3><p style="font-family:var(--serif);font-size:38px;line-height:1;color:var(--fg)">Instrument Serif <i class="chrome">cursiva</i></p><p>Inter para el texto · <span style="font-family:var(--mono);font-size:13px">JETBRAINS MONO</span> para las etiquetas. Las mismas que la web de Mejórate.</p></div>
-      </div>
-      <p class="req">Requisito: mismo objetivo, mismo mensaje y misma identidad visual en las tres piezas</p>
-    </div></section>
-
-    <!-- 04 · RECORRIDO -->
-    <section class="block" id="recorrido"><div class="wrap">
-      <span class="num">04 · ESQUEMA DEL RECORRIDO</span>
-      <h2 class="title">Un único camino, <em class="chrome">paso a paso.</em></h2>
-      <p class="lead">Cada pieza lleva a la siguiente. Toca un paso para ir a su pieza.</p>
-      <div class="flow">
-        <a class="step" href="#redes"><img src="img/sim-post.png" alt=""><div><small>Atraer</small><b>1 · Ve el post</b><p>Carrusel de Instagram con la foto de producto.</p></div></a>
-        <a class="step" href="#redes"><img src="img/sim-story.png" alt=""><div><small>Atraer</small><b>2 · Toca el enlace</b><p>Enlace de la bio o sticker de la story.</p></div></a>
-        <a class="step" href="#landing"><img src="img/landing-movil-2.png" alt=""><div><small>Convertir</small><b>3 · Se apunta</b><p>Deja nombre y correo a cambio de la guía.</p></div></a>
-        <a class="step" href="#email"><img src="img/sim-bandeja.png" alt=""><div><small>Fidelizar</small><b>4 · Recibe el email</b><p>Al momento: la guía y una invitación.</p></div></a>
-        <a class="step goal" href="https://jnnddzzz.github.io/mejorate/#reservar" target="_blank" rel="noopener"><img src="img/web-reserva.png" alt=""><div><small>Objetivo</small><b>5 · Reserva</b><p>Videollamada gratis en la web de Mejórate.</p></div></a>
-      </div>
-      <p class="req">Requisito: las tres piezas funcionan como un único recorrido del usuario</p>
-    </div></section>
-
-    <!-- 05 · FOTO -->
-    <section class="block" id="foto"><div class="wrap">
-      <span class="num">05 · FOTOGRAFÍA DE PRODUCTO</span>
-      <h2 class="title">El producto es <em class="chrome">el look.</em></h2>
-      <p class="lead">En una asesoría de imagen lo que se vende es cómo te queda la ropa. La foto es mía y se usa en las tres piezas: el post, la landing y el email.</p>
-      <div class="photo-grid">
-        <div>
-          <div class="thirds" id="thirds"><img src="../img/fotos/jano-1676.jpg" alt="Foto de producto con la cuadrícula de la regla de los tercios" width="765" height="1400"><div class="g"></div></div>
-          <button class="btn btn-ghost toggle" id="toggle-thirds" type="button">Ver regla de los tercios</button>
+        <div class="field">
+          <label for="nombre">Tu nombre</label>
+          <input class="input" id="nombre" name="nombre" autocomplete="given-name" placeholder="Ej. Álex" required>
         </div>
-        <div class="grid2">
-          <div class="card"><h3>Luz</h3><p>Natural, de día y suave: sin sombras duras, se ve la textura y el brillo del cuero.</p></div>
-          <div class="card"><h3>Fondo</h3><p>Pared lisa naranja: no distrae y contrasta con la ropa negra. Las botas camel repiten su color.</p></div>
-          <div class="card"><h3>Encuadre</h3><p>Vertical y plano entero, de la cabeza a los pies sin cortar nada: se ve el conjunto completo.</p></div>
-          <div class="card"><h3>Composición</h3><p>Los ojos en la línea del tercio superior, el cuerpo en la columna central. Miro a la izquierda, hacia el hueco donde va el titular del post.</p></div>
-          <div class="card"><h3>Jerarquía visual</h3><p>1.º la figura negra sobre el naranja, 2.º el titular, 3.º la marca y la llamada a la acción.</p></div>
-          <div class="card"><h3>Relación con el mensaje</h3><p>Es la prueba de un look que <b>queda bien de talla</b>: hombros en su sitio y largo correcto. Un chico de la edad del público, no un modelo de catálogo.</p></div>
+        <div class="field">
+          <label for="email">Tu correo</label>
+          <input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="tucorreo@gmail.com" required>
+          <p class="hint" id="email-hint" aria-live="polite"></p>
         </div>
-      </div>
-      <p class="req">Requisito: fotografía de producto propia, usada en las publicaciones (y en la landing y el email)</p>
-    </div></section>
+        <div class="field" role="group" aria-labelledby="mejora-label">
+          <span class="label" id="mejora-label">¿Qué te gustaría mejorar?</span>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="mejora" value="Ropa" checked><span>Ropa</span></label>
+            <label class="chip"><input type="radio" name="mejora" value="Colores"><span>Colores</span></label>
+            <label class="chip"><input type="radio" name="mejora" value="Pelo y barba"><span>Pelo y barba</span></label>
+            <label class="chip"><input type="radio" name="mejora" value="Todo"><span>Todo</span></label>
+          </div>
+        </div>
 
-    <!-- 06 · REDES -->
-    <section class="block" id="redes"><div class="wrap">
-      <span class="num">06 · PIEZA 1 · REDES SOCIALES</span>
-      <h2 class="title">Instagram: <em class="chrome">carrusel + story.</em></h2>
-      <p class="lead">Simulación de la publicación en mi cuenta <b>@jjn.dzz</b>. El carrusel se puede deslizar con el dedo o el ratón.</p>
-      <div class="phones">
-        <figure><div class="phone"><img src="img/sim-perfil.png" alt="Perfil con la bio y el enlace a la landing"></div><figcaption>Bio con el enlace</figcaption></figure>
-        <figure>
-          <div class="phone"><div class="ig">
-            <div class="st"><span>20:31</span><span>●●●● 5G</span></div>
-            <div class="hd"><div class="av">j</div><div><b>jjn.dzz</b><small>Cádiz, España</small></div><span style="margin-left:auto">•••</span></div>
-            <div class="slides" id="slides"><img src="redes/post-1.png" alt="Carrusel 1: foto de producto y titular"><img src="redes/post-2.png" alt="Carrusel 2: tres trucos"><img src="redes/post-3.png" alt="Carrusel 3: llamada a la acción"></div>
-            <span class="count" id="count">1/3</span>
-            <div class="acts"><span>♡</span><span>💬</span><span>➤</span><div class="dots" id="dots"><i class="on"></i><i></i><i></i></div><span>🔖</span></div>
-            <p class="cap"><b>jjn.dzz</b> ¿Cuántas veces has devuelto ropa este año? 📦 Pides tu talla de siempre y llega grande, corta o rara de hombros… <span class="m">más</span></p>
-            <p class="cap l">🔗 Enlace en mi bio</p>
-          </div></div>
-          <figcaption>Carrusel · desliza →</figcaption>
-        </figure>
-        <figure><div class="phone"><img src="img/sim-story.png" alt="Story con sticker de enlace a la landing"></div><figcaption>Story + sticker de enlace</figcaption></figure>
-      </div>
-      <div class="grid2" style="margin-top:20px">
-        <div class="card"><h3>Texto del post</h3><div class="copy">¿Cuántas veces has devuelto ropa este año? 📦
+        <label class="consent"><input type="checkbox" id="acepto" required>
+          <span>Quiero recibir la guía y los correos de jjn.dzz. He leído la <a href="#privacidad">política de privacidad</a>.</span></label>
 
+        <button class="btn btn-amber" id="send" type="submit">Quiero mi guía gratis →</button>
+        <p class="err" id="form-err" role="alert" hidden></p>
+        <p class="small-print">Sin spam: un correo de bienvenida y como mucho dos al mes. Te das de baja con un clic.</p>
+      </form>
+
+      <div class="done" id="done" hidden aria-live="polite">
+        <div class="check" aria-hidden="true">✓</div>
+        <h2 class="serif">¡Hecho, <em class="chrome" id="done-name">crack</em>!</h2>
+        <p class="sub">Te acabo de mandar la guía al correo. Si no la ves, mira en Promociones o Spam. También la tienes aquí:</p>
+        <a class="btn btn-amber" href="guia.html">Abrir la guía ahora</a>
+        <a class="btn btn-ghost" id="book" href="https://jnnddzzz.github.io/mejorate/#reservar" style="width:100%">Reservar videollamada gratis (20 min)</a>
+      </div>
+    </section>
+
+  </main>
+
+  <section class="wrap inside" aria-labelledby="inside-title">
+    <span class="eyebrow">Qué hay dentro</span>
+    <h2 class="serif" id="inside-title">7 trucos, <em class="chrome">cero devoluciones.</em></h2>
+    <ol class="tips">
+      <li><span>Mide una prenda tuya, no a ti</span></li>
+      <li><span>Compara con la tabla de medidas, no con la talla</span></li>
+      <li><span>Mira cuánto mide el modelo y qué talla lleva</span></li>
+      <li class="locked"><span>Los hombros mandan en camisas y chaquetas</span></li>
+      <li class="locked"><span>Lee el tejido: qué encoge y qué cede</span></li>
+      <li class="locked"><span>Busca en reseñas «talla grande» o «pequeña»</span></li>
+      <li class="locked"><span>Revisa la devolución antes de pagar</span></li>
+    </ol>
+  </section>
+
+  <section class="wrap blk" id="como" aria-labelledby="como-t">
+    <span class="eyebrow">Cómo funciona</span>
+    <h2 class="serif t" id="como-t">Tres pasos. <em class="chrome">Ninguno cuesta dinero.</em></h2>
+    <ol class="steps">
+      <li><b>PASO 1 · 20 SEGUNDOS</b><h3>Me dejas tu nombre y tu correo</h3><p>Y me dices qué quieres mejorar: ropa, colores, pelo y barba o todo. Así te escribo de lo que te interesa.</p></li>
+      <li><b>PASO 2 · AL MOMENTO</b><h3>Te llega la guía al correo</h3><p>Con tu nombre, los 7 trucos y un botón para abrirla o guardarla en PDF.</p></li>
+      <li><b>PASO 3 · SI QUIERES</b><h3>Videollamada gratis de 20 min</h3><p>Me cuentas tu caso y te digo qué te favorece. La reservas en mi web, en el día y la hora que te venga bien.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap blk" id="correo" aria-labelledby="correo-t">
+    <span class="eyebrow">Qué te llega</span>
+    <h2 class="serif t" id="correo-t">Este es el correo <em class="chrome">que te mando.</em></h2>
+    <p class="intro">Sale solo en cuanto te apuntas. Sin letra pequeña: la guía, un regalo y nada más. Después, como mucho dos correos al mes.</p>
+    <article class="mail" id="mail">
+      <div class="mail-hd">
+        <div class="av" aria-hidden="true">j</div>
+        <div><strong>Jano de jjn.dzz</strong><span>para ti</span></div>
+        <time>ahora</time>
+      </div>
+      <div class="mail-subj">
+        <p>Álex, tu guía para acertar a la primera ya está aquí</p>
+        <small>7 trucos para dejar de devolver ropa (y un regalo de 20 minutos)</small>
+      </div>
+      <div class="mail-body"><img src="img/email.png" alt="Correo de bienvenida: Hola, Álex. Acierta a la primera. Botón Abrir mi guía, los 3 primeros trucos, regalo de videollamada gratis de 20 minutos y pie con redes y baja." loading="lazy" width="680" height="1402"></div>
+      <button class="mail-more" id="mail-more" type="button" aria-expanded="false">Ver el correo entero ↓</button>
+    </article>
+  </section>
+
+  <section class="wrap blk" id="instagram" aria-labelledby="ig-t">
+    <span class="eyebrow">En Instagram</span>
+    <h2 class="serif t" id="ig-t">Lo que estás viendo <em class="chrome">en @jjn.dzz.</em></h2>
+    <p class="intro">Si llegas desde el carrusel o la story, estás en el sitio correcto. Desliza: son 3 de los 7 trucos.</p>
+    <div class="ig-wrap">
+      <article class="ig" aria-label="Publicación de Instagram de jjn.dzz">
+        <header class="ig-hd"><div class="av" aria-hidden="true">j</div><div><strong>jjn.dzz</strong><small>Cádiz, España</small></div><a href="https://www.instagram.com/jjn.dzz/" target="_blank" rel="noopener">Seguir</a></header>
+        <div class="ig-media">
+          <div class="slides" id="slides">
+            <img src="redes/post-1.png" alt="Deja de devolver ropa. Acierta a la primera. Jano con camisa de cuero negro frente a una pared naranja. Desliza." width="1080" height="1350">
+            <img src="redes/post-2.png" alt="3 trucos de 7: mide una prenda tuya, compara con la tabla de medidas y mira la talla del modelo." width="1080" height="1350" loading="lazy">
+            <img src="redes/post-3.png" alt="Los 7 trucos, gratis en mi guía. Enlace en mi bio." width="1080" height="1350" loading="lazy">
+          </div>
+          <span class="ig-count" id="count">1/3</span>
+          <button class="ig-arrow prev" id="prev" type="button" aria-label="Anterior" hidden>‹</button>
+          <button class="ig-arrow next" id="next" type="button" aria-label="Siguiente">›</button>
+        </div>
+        <div class="ig-acts" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3.3-6.5L21 4l-1.3 4.2A8 8 0 0 1 20 12z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M21 3 3 10l7 3 3 7 8-17z"/></svg>
+          <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+          <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+        </div>
+        <p class="ig-cap" id="cap"><b>jjn.dzz</b> ¿Cuántas veces has devuelto ropa este año? 📦<button type="button" id="cap-more">… más</button><span class="rest">
 Pides tu talla de siempre y llega grande, corta o rara de hombros. No eres tú: es que la talla no es una medida.
 
 Te dejo 3 de mis 7 trucos en el carrusel 👉
@@ -299,114 +345,134 @@ Los 7 completos, gratis en mi guía «Acierta a la primera». Y con ella te rega
 
 🔗 Enlace en mi bio
 
-#asesoriadeimagen #modahombre #estilomasculino #outfithombre #comprarropaonline #cadiz</div></div>
-        <div class="grid2" style="grid-template-columns:1fr">
-          <div class="card"><h3>Por qué Instagram y este formato</h3><ul><li>Es donde está mi público y donde ya tengo comunidad.</li><li>Carrusel 4:5 (1080×1350): ocupa más pantalla y se guarda y comparte más. 1.ª atrae, 2.ª da valor, 3.ª pide la acción.</li><li>Story 9:16: lleva sticker de enlace que se toca.</li></ul></div>
-          <div class="card"><h3>Cómo lleva a la landing</h3><ul><li>«Desliza →» y «Enlace en mi bio» en las imágenes y en el texto.</li><li>Bio: «📦 Guía gratis: deja de devolver ropa ↓» + enlace.</li><li>Sticker «GUÍA GRATIS» en la story.</li><li>Martes y jueves, 20:00-21:30. Carrusel fijado 4 semanas.</li></ul><p style="margin-top:10px">Enlace de la bio:<br><code>…/campana/landing.html?utm_source=instagram&amp;utm_medium=social&amp;utm_campaign=acierta&amp;utm_content=bio</code></p></div>
-        </div>
+<span class="tagz">#asesoriadeimagen #modahombre #estilomasculino #outfithombre #comprarropaonline #cadiz</span></span></p>
+        <p class="ig-foot"><a href="https://www.instagram.com/jjn.dzz/" target="_blank" rel="noopener">Ver más en Instagram</a></p>
+      </article>
+      <div class="side">
+        <div class="story" aria-label="Story de Instagram"><span class="bar"></span><img src="redes/story.png" alt="Story: ¿Tu talla de siempre te queda rara? Sticker de enlace Guía gratis." width="1080" height="1920" loading="lazy"></div>
+        <h3>Cada martes y jueves, un truco nuevo</h3>
+        <p>En Instagram y TikTok subo looks y trucos para que la ropa te quede bien, tengas el cuerpo que tengas. La moda no tiene reglas.</p>
+        <a class="btn btn-ghost" href="https://www.instagram.com/jjn.dzz/" target="_blank" rel="noopener">Seguir a @jjn.dzz</a>
       </div>
-      <div class="actions"><a class="btn btn-ghost" href="redes/post-1.png" download>Descargar post 1</a><a class="btn btn-ghost" href="redes/post-2.png" download>Post 2</a><a class="btn btn-ghost" href="redes/post-3.png" download>Post 3</a><a class="btn btn-ghost" href="redes/story.png" download>Story</a></div>
-      <p class="req">Requisito: al menos una publicación con fotografía de producto propia que atraiga al público</p>
-    </div></section>
+    </div>
+  </section>
 
-    <!-- 07 · LANDING -->
-    <section class="block" id="landing"><div class="wrap">
-      <span class="num">07 · PIEZA 2 · LANDING PAGE</span>
-      <h2 class="title">Una página, <em class="chrome">una acción.</em></h2>
-      <p class="lead">Recoge los datos del usuario a cambio de algo: la <b>guía gratis de 7 trucos</b> y una videollamada de regalo. Funciona de verdad: pruébala dentro del móvil.</p>
-      <div class="split">
-        <figure><div class="phone"><iframe src="landing.html?utm_source=proyecto&amp;utm_medium=web&amp;utm_campaign=acierta" title="Landing page funcionando" loading="lazy"></iframe></div><figcaption class="cap-live"><span class="live">● EN DIRECTO</span> Pruébala aquí mismo</figcaption></figure>
-        <div class="grid2" style="grid-template-columns:1fr">
-          <div class="card"><h3>Acción que queremos</h3><p>Que deje su correo para descargar la guía. Un único botón ámbar, «Quiero mi guía gratis →», sin menú ni enlaces que distraigan. El titular es el mismo del post: sabe que ha llegado al sitio correcto.</p></div>
-          <div class="card"><h3>Datos que pedimos ↔ lo que damos</h3><ul><li><b>Nombre</b>: para personalizar el email.</li><li><b>Correo</b>: para enviar la guía.</li><li><b>Qué quiere mejorar</b> (ropa, colores, pelo y barba o todo): para segmentar.</li><li>Casilla de consentimiento (RGPD).</li><li>A cambio: guía de 7 trucos + videollamada gratis de 20 min.</li></ul></div>
-          <div class="card"><h3>Pensada para el móvil</h3><ul><li>Titular, regalo y foto en la primera pantalla.</li><li>Campos y botones grandes (56 px), sin desplegables.</li><li>Botón fijo abajo que se esconde al llegar al formulario.</li><li>Avisa de errores en el correo («gmial.com» → gmail.com).</li></ul></div>
-          <div class="actions" style="margin:0"><a class="btn btn-ghost" href="landing.html" target="_blank" rel="noopener">Abrir la landing ↗</a><a class="btn btn-ghost" href="guia.html" target="_blank" rel="noopener">Ver la guía (el regalo) ↗</a></div>
-        </div>
+  <section class="wrap blk" id="sobre-mi" aria-labelledby="me-t">
+    <span class="eyebrow">Quién te escribe</span>
+    <h2 class="serif t" id="me-t">Hola, soy <em class="chrome">Jano.</em></h2>
+    <div class="me">
+      <figure><img src="../img/fotos/retrato/jano-0412.jpg" alt="Jano con chaqueta de cuero, gorra estampada y botas de leopardo frente a una puerta de madera" width="770" height="1400" ></figure>
+      <div>
+        <p>Soy <strong>Jano Arribas Díaz</strong>, asesor de imagen masculina. En redes me conocéis como <strong>jjn.dzz</strong>.</p>
+        <p>Te ayudo a sacarte partido: ropa, colores, corte de pelo y barba. Me adapto a cualquier altura, peso, tono de piel y estilo.</p>
+        <ul><li>Online: videollamada y WhatsApp</li><li>En persona en Cádiz: armario y compras juntos</li><li>Primera consulta gratis, 20 minutos</li></ul>
       </div>
-      <p class="req">Requisito: landing page que recoge los datos del usuario a cambio de algo</p>
-    </div></section>
+    </div>
+  </section>
 
-    <!-- 08 · EMAIL -->
-    <section class="block" id="email"><div class="wrap">
-      <span class="num">08 · PIEZA 3 · EMAIL MARKETING</span>
-      <h2 class="title">Bienvenida que <em class="chrome">cumple la promesa.</em></h2>
-      <p class="lead">Continúa el recorrido: llega <b>al momento</b> a quien se apunta en la landing, le entrega la guía y le invita a reservar la videollamada en la web de Mejórate.</p>
-      <div class="mailbox">
-        <figure><div class="phone"><img src="img/sim-bandeja.png" alt="El email en la bandeja de entrada"></div><figcaption style="font-family:var(--mono);font-size:12px;color:var(--amber);text-align:center;margin-top:12px;text-transform:uppercase;letter-spacing:.06em">En la bandeja de entrada</figcaption></figure>
-        <div>
-          <div class="client">
-            <div class="top"><div class="av">j</div><div><b>Álex, tu guía para acertar a la primera ya está aquí</b><small>Jano de jjn.dzz · 7 trucos para dejar de devolver ropa (y un regalo de 20 minutos)</small></div></div>
-            <iframe src="email.html" title="Email de bienvenida" loading="lazy"></iframe>
-          </div>
-          <div class="grid3" style="margin-top:14px">
-            <div class="card"><h3>Objetivo · asunto · CTA</h3><p>Entregar la guía y llevar a reservar. El asunto usa su nombre y el mensaje de la campaña. Botón 1: «Abrir mi guía». Botón 2: «Reservar mi videollamada gratis».</p></div>
-            <div class="card"><h3>A quién y cuándo</h3><p>Solo a quien se apunta y da su consentimiento. Al instante (automatización). Segmentado por lo que eligió: «Me dijiste que quieres mejorar: Ropa». Recordatorio a los 3 días si no reserva.</p></div>
-            <div class="card"><h3>Estructura</h3><p><b>Cabecera</b> (marca) → <b>cuerpo</b> (titular, foto, 3 trucos) → <b>botón</b> → <b>pie</b> (redes, por qué lo recibe y baja). El orden en que se lee.</p></div>
-          </div>
-        </div>
-      </div>
-      <p class="req">Requisito: email que continúa el recorrido con la bienvenida o una oferta</p>
-    </div></section>
+  <section class="wrap blk" id="preguntas" aria-labelledby="faq-t">
+    <span class="eyebrow">Preguntas</span>
+    <h2 class="serif t" id="faq-t">Antes de <em class="chrome">apuntarte.</em></h2>
+    <div class="faq">
+      <details><summary>¿La guía es gratis de verdad?</summary><p>Sí. Me dejas tu correo y te llega al momento. No te pido tarjeta ni nada más.</p></details>
+      <details><summary>¿Cada cuánto me vas a escribir?</summary><p>Un correo de bienvenida con la guía y, después, como mucho dos al mes con trucos según lo que me dijiste que querías mejorar. Te das de baja con un clic al final de cualquier correo.</p></details>
+      <details><summary>¿Para qué me preguntas qué quiero mejorar?</summary><p>Para no mandarte cosas que no te interesan. Si eliges «Pelo y barba», no te lleno el correo de trucos de pantalones.</p></details>
+      <details><summary>¿Me sirve si soy bajo, alto, delgado o con más cuerpo?</summary><p>Sí. Los trucos van de medir y comparar, no de tener un cuerpo concreto. Y en la videollamada lo vemos para tu caso.</p></details>
+      <details><summary>¿Qué es la videollamada de 20 minutos?</summary><p>Una primera consulta gratis: me cuentas qué te pasa con la ropa o tu imagen y te propongo cómo solucionarlo. Se reserva en mi web, de lunes a jueves por la tarde.</p></details>
+      <details><summary>¿Qué haces con mis datos?</summary><p>Solo los uso para enviarte la guía y mis correos. No los vendo ni los cedo. Lo tienes explicado abajo, en «Privacidad».</p></details>
+    </div>
+  </section>
 
-    <!-- 09 · MEDICIÓN -->
-    <section class="block" id="medicion"><div class="wrap">
-      <span class="num">09 · CÓMO MEDIRÍA EL RESULTADO</span>
-      <h2 class="title">Tres indicadores, <em class="chrome">uno por pieza.</em></h2>
-      <div class="grid3">
-        <div class="card kpi"><h3>Redes · CTR</h3><p class="n">≥ 1,5 %</p><p>Personas que tocan el enlace de la bio o el sticker entre las que ven la publicación.</p><p class="f">clics ÷ alcance × 100<br>Estadísticas de Instagram + UTM</p></div>
-        <div class="card kpi"><h3>Landing · Conversión</h3><p class="n">≥ 25 %</p><p>Visitas a la landing que dejan su correo.</p><p class="f">altas ÷ visitas × 100<br>Formspree + analítica web</p></div>
-        <div class="card kpi"><h3>Email · Clic a reservar</h3><p class="n">≥ 20 %</p><p>Suscriptores que pulsan «Reservar mi videollamada gratis».</p><p class="f">clics ÷ emails entregados × 100<br>MailerLite + hoja de reservas</p></div>
-      </div>
-      <div class="funnel" aria-label="Embudo de la campaña">
-        <div><span>Alcance en 4 semanas (estimación)</span><b>40 000</b></div>
-        <div style="margin-left:5%"><span>× 1,5 % tocan el enlace</span><b>600 visitas</b></div>
-        <div style="margin-left:10%"><span>× 25 % se apuntan</span><b>150 suscriptores</b></div>
-        <div style="margin-left:15%"><span>× 20 % pulsan «Reservar»</span><b>30 clics</b></div>
-        <div style="margin-left:20%;background:var(--amber);color:#140d04"><span style="color:#3a2808">≈ 2 de cada 3 terminan la reserva</span><b style="color:#140d04">20 reservas</b></div>
-      </div>
-      <p class="req">Requisito: cómo mediríais el resultado (2 o 3 indicadores)</p>
-    </div></section>
+  <section class="wrap final" aria-labelledby="final-t">
+    <span class="eyebrow">Tu turno</span>
+    <h2 class="serif" id="final-t">La próxima compra, <em class="chrome">a la primera.</em></h2>
+    <p>Llévate la guía gratis. Y si quieres ir más allá, reserva tu videollamada de 20 minutos.</p>
+    <div class="row"><a class="btn btn-amber" href="#form-card">Quiero mi guía gratis →</a><a class="btn btn-ghost" id="book2" href="https://jnnddzzz.github.io/mejorate/?utm_source=landing&amp;utm_medium=web&amp;utm_campaign=acierta&amp;utm_content=final#reservar">Reservar videollamada</a></div>
+  </section>
 
-    <!-- 10 · PRESENTACIÓN -->
-    <section class="block" id="presentacion"><div class="wrap">
-      <span class="num">10 · PRESENTACIÓN</span>
-      <h2 class="title">10 diapositivas, <em class="chrome">4 minutos.</em></h2>
-      <p class="lead">Briefing, esquema del recorrido, las tres piezas y los indicadores. Haz clic en la presentación y usa las flechas para pasar.</p>
-      <div class="deck"><iframe src="presentacion.html" title="Presentación de la campaña" loading="lazy"></iframe></div>
-      <div class="actions"><a class="btn btn-amber" href="presentacion.pdf" download>Descargar en PDF</a><a class="btn btn-ghost" href="presentacion.html" target="_blank" rel="noopener">Pantalla completa ↗</a></div>
-      <p class="req">Requisito: presentación de 8 a 10 diapositivas con briefing, recorrido, las tres piezas e indicadores</p>
-    </div></section>
-  </main>
+  <footer class="wrap" id="privacidad">
+    <h3>Privacidad</h3>
+    <p><strong>Responsable:</strong> Jano Arribas Díaz (jjn.dzz), Cádiz. <strong>Para qué:</strong> enviarte la guía y mis correos sobre imagen; con lo que eliges en «¿Qué te gustaría mejorar?» decido qué correos te mando. <strong>Base:</strong> tu consentimiento (la casilla del formulario). <strong>Quién más los ve:</strong> nadie; solo el servicio que uso para recibir el formulario y enviar los correos. <strong>Cuánto tiempo:</strong> hasta que te des de baja. <strong>Tus derechos:</strong> puedes darte de baja en cualquier correo y pedir ver, corregir o borrar tus datos respondiendo a cualquiera de mis correos.</p>
+    <p style="margin-top:10px">© 2026 jjn.dzz · <a href="https://jnnddzzz.github.io/mejorate/">Mejórate</a> · Asesoría de imagen online y en Cádiz · <a href="https://www.instagram.com/jjn.dzz/">Instagram</a> · <a href="https://www.tiktok.com/@jjn.dzz">TikTok</a></p>
+  </footer>
 
-  <footer><div class="wrap">
-    <p><b style="color:var(--fg)">Proyecto 1X02 · Una campaña, tres piezas</b> · Marketing Digital · IES Las Salinas · Jano Arribas Díaz</p>
-    <p style="margin-top:8px">Campaña para <a href="https://jnnddzzz.github.io/mejorate/">Mejórate</a>, asesoría de imagen de @jjn.dzz · <a href="https://github.com/jnnddzzz/mejorate-campana">Código en GitHub</a></p>
-  </div></footer>
+  <div class="sticky" id="sticky"><a class="btn btn-amber" href="#form-card">Quiero mi guía gratis →</a></div>
 
   <script>
-    // Carrusel del post: puntos y contador al deslizar
-    const slides = document.getElementById("slides"), dots = [...document.querySelectorAll("#dots i")], count = document.getElementById("count");
-    slides.addEventListener("scroll", () => {
-      const k = Math.round(slides.scrollLeft / slides.clientWidth);
-      dots.forEach((d, i) => d.classList.toggle("on", i === k)); count.textContent = (k + 1) + "/3";
-    }, { passive: true });
-    // Arrastrar con el ratón en ordenador
-    let down = false, x0 = 0, s0 = 0;
-    slides.addEventListener("mousedown", e => { down = true; x0 = e.clientX; s0 = slides.scrollLeft; slides.style.scrollSnapType = "none"; e.preventDefault(); });
-    addEventListener("mouseup", () => { if (!down) return; down = false; const k = Math.round(slides.scrollLeft / slides.clientWidth); slides.style.scrollSnapType = ""; slides.scrollTo({ left: k * slides.clientWidth, behavior: "smooth" }); });
-    addEventListener("mousemove", e => { if (down) slides.scrollLeft = s0 - (e.clientX - x0); });
+    // ==== CONFIGURACIÓN ====
+    const LANDING = {
+      // Formspree: cada alta llega por email y queda en el panel. Cambia la URL si creas un formulario solo para la campaña.
+      endpoint: "https://formspree.io/f/mjyyzqkr",
+      campana: "Acierta a la primera"
+    };
 
-    // Regla de los tercios
-    const th = document.getElementById("thirds"), tb = document.getElementById("toggle-thirds");
-    tb.onclick = () => { th.classList.toggle("show"); tb.textContent = th.classList.contains("show") ? "Ocultar cuadrícula" : "Ver regla de los tercios"; };
+    const $ = s => document.querySelector(s);
+    const form = $("#lead-form"), email = $("#email"), hint = $("#email-hint");
+    const params = new URLSearchParams(location.search);
+    const utm = ["utm_source", "utm_medium", "utm_campaign", "utm_content"].reduce((o, k) => (o[k] = params.get(k) || "", o), {});
+    // El botón de reservar lleva la campaña para medir cuántas reservas vienen de aquí
+    $("#book").href = "https://jnnddzzz.github.io/mejorate/?utm_source=landing&utm_medium=web&utm_campaign=acierta#reservar";
 
-    // Menú: marca la sección visible
-    const links = [...document.querySelectorAll(".bar nav a")];
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting) return;
-      links.forEach(a => { const on = a.getAttribute("href") === "#" + e.target.id; a.classList.toggle("on", on); if (on) { const nav = a.parentElement; nav.scrollTo({ left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2, behavior: "smooth" }); } });
-    }), { rootMargin: "-45% 0px -50% 0px" });
-    document.querySelectorAll("section.block").forEach(s => io.observe(s));
+    // Errores típicos en el correo, con propuesta de corrección
+    const TYPOS = { "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gmal.com": "gmail.com", "gmail.co": "gmail.com", "gmail.es": "gmail.com",
+      "gamil.com": "gmail.com", "hotmial.com": "hotmail.com", "hotmai.com": "hotmail.com", "hotmail.co": "hotmail.com", "outlok.com": "outlook.com", "yaho.es": "yahoo.es", "icloud.co": "icloud.com" };
+    function checkEmail(show) {
+      const v = email.value.trim().toLowerCase();
+      const ok = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(v);
+      const dom = v.split("@")[1];
+      hint.className = "hint"; email.classList.remove("bad"); hint.textContent = "";
+      if (ok && TYPOS[dom]) {
+        const fixed = v.replace(dom, TYPOS[dom]);
+        hint.innerHTML = `¿Quisiste decir <b>${fixed}</b>? <button type="button" id="fix">Sí, corregir</button>`;
+        $("#fix").onclick = () => { email.value = fixed; checkEmail(true); };
+        return false;
+      }
+      if (!ok && show && v) { hint.textContent = "Revisa el correo: falta algo (ej. nombre@gmail.com)."; hint.className = "hint bad"; email.classList.add("bad"); }
+      if (ok) hint.textContent = "✓ Perfecto";
+      return ok;
+    }
+    email.addEventListener("input", () => checkEmail(false));
+    email.addEventListener("blur", () => checkEmail(true));
+
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const err = $("#form-err"); err.hidden = true;
+      const nombre = $("#nombre").value.trim();
+      const msg = !nombre ? "Escribe tu nombre." : !checkEmail(true) ? "Revisa tu correo." : !$("#acepto").checked ? "Marca la casilla para que pueda enviarte la guía." : "";
+      if (msg) { err.textContent = msg; err.hidden = false; return; }
+      const btn = $("#send"); btn.disabled = true; btn.textContent = "Enviando…";
+      const data = { _subject: `Nuevo suscriptor (guía) · ${nombre}`, tipo: "Alta guía · campaña", campana: LANDING.campana,
+        nombre, email: email.value.trim(), mejora: form.mejora.value, consentimiento: "Sí", fecha: new Date().toLocaleString("es-ES"), ...utm };
+      try {
+        const r = await fetch(LANDING.endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+        if (!r.ok) throw new Error(r.status);
+      } catch (_) {
+        btn.disabled = false; btn.textContent = "Quiero mi guía gratis →";
+        err.textContent = "No se ha podido enviar. Revisa tu conexión y prueba otra vez."; err.hidden = false; return;
+      }
+      try { localStorage.setItem("acierta_nombre", nombre); } catch (_) {}
+      $("#done-name").textContent = nombre.split(" ")[0];
+      form.hidden = true; $("#done").hidden = false;
+      $("#form-card").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    // Botón fijo: se esconde cuando el formulario está en pantalla
+    const sticky = $("#sticky");
+    new IntersectionObserver(([en]) => sticky.classList.toggle("off", en.isIntersecting), { threshold: .2 }).observe($("#form-card"));
+    // Correo de ejemplo: desplegar entero
+    $("#mail-more").onclick = e => { const o = $("#mail").classList.toggle("open"); e.target.textContent = o ? "Ver menos ↑" : "Ver el correo entero ↓"; e.target.setAttribute("aria-expanded", o); };
+
+    // Carrusel de Instagram: deslizar, flechas, puntos y arrastre con el ratón
+    const slides = $("#slides"), dots = [...document.querySelectorAll("#dots i")];
+    const go = i => slides.scrollTo({ left: i * slides.clientWidth, behavior: "smooth" });
+    const cur = () => Math.round(slides.scrollLeft / slides.clientWidth);
+    slides.addEventListener("scroll", () => { const i = cur(); dots.forEach((d, k) => d.classList.toggle("on", k === i)); $("#count").textContent = `${i + 1}/3`; $("#prev").hidden = i === 0; $("#next").hidden = i === 2; }, { passive: true });
+    $("#prev").onclick = () => go(cur() - 1); $("#next").onclick = () => go(cur() + 1);
+    let dx = null, sl = 0;
+    slides.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; dx = e.clientX; sl = slides.scrollLeft; slides.style.scrollSnapType = "none"; });
+    addEventListener("pointermove", e => { if (dx !== null) slides.scrollLeft = sl - (e.clientX - dx); });
+    addEventListener("pointerup", e => { if (dx === null) return; const moved = e.clientX - dx; dx = null; slides.style.scrollSnapType = ""; go(Math.max(0, Math.min(2, cur() + (Math.abs(moved) > 40 && Math.round(slides.scrollLeft / slides.clientWidth) === Math.round(sl / slides.clientWidth) ? (moved < 0 ? 1 : -1) : 0)))); });
+    $("#cap-more").onclick = e => { $("#cap").classList.add("open"); e.target.remove(); };
   </script>
 </body>
 </html>

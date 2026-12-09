@@ -35,7 +35,7 @@ const PAGES = "https://jnnddzzz.github.io/mejorate-campana/";
 
   // 2 · Landing en el móvil (arriba y formulario) y gracias
   const m = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
-  await m.goto(url("landing.html"));
+  await m.goto(url("index.html"));
   await m.evaluate(() => document.fonts.ready);
   await m.screenshot({ path: path.join(dir, "img", "landing-movil-1.png") });
   await m.locator("#form-card").scrollIntoViewIfNeeded();

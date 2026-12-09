@@ -1,32 +1,32 @@
 # Cómo entregar el Proyecto 1X02
 
-## Qué entregar al profesor
-1. **El enlace de la campaña** (todo en una sola página):
-   **https://jnnddzzz.github.io/mejorate-campana/campana/**
-2. **La presentación en PDF:** `campana/presentacion.pdf` (10 diapositivas).
+## Qué entregar
+**El enlace de la web de la campaña:**
+**https://jnnddzzz.github.io/mejorate-campana/campana/**
+
+Es una web real de una sola página. Así la vería alguien que llega desde Instagram. La presentación la haces aparte.
 
 Texto para la entrega:
-> Proyecto 1X02 · Jano Arribas Díaz. Campaña «Acierta a la primera» para Mejórate, mi asesoría de imagen (@jjn.dzz). La campaña completa, con las tres piezas funcionando, está en una sola página: https://jnnddzzz.github.io/mejorate-campana/campana/ · Adjunto la presentación en PDF.
+> Proyecto 1X02 · Jano Arribas Díaz. Campaña «Acierta a la primera» para Mejórate, mi asesoría de imagen (@jjn.dzz): https://jnnddzzz.github.io/mejorate-campana/campana/
 
-## Qué hay en la página (en el orden del enunciado)
-| Sección | Lo que pide el enunciado |
+## Qué hay en la web y qué pieza del enunciado es
+| Parte de la web | Pieza del enunciado |
 |---|---|
-| 01 Briefing | Negocio, público y objetivo |
-| 02 De la web a la campaña | Cómo se relaciona con la web de Mejórate |
-| 03 Identidad | Mismo objetivo, mensaje e identidad visual en las 3 piezas |
-| 04 Recorrido | Esquema del recorrido del usuario |
-| 05 Foto | Fotografía de producto propia (con la cuadrícula de tercios) |
-| 06 Redes | Publicación simulada en Instagram: perfil, carrusel que se desliza y story |
-| 07 Landing | La landing funcionando dentro de un móvil (recoge datos a cambio de la guía) |
-| 08 Email | El email en la bandeja y abierto, con asunto, estructura y segmentación |
-| 09 Medición | 3 indicadores y el embudo de cifras |
-| 10 Presentación | La presentación dentro de la página + descarga en PDF |
+| Arriba: titular, foto y formulario (nombre, correo, qué quieres mejorar, casilla de consentimiento) | **Landing page**: recoge datos a cambio de la guía gratis |
+| «7 trucos, cero devoluciones» | El regalo que se ofrece a cambio (los 4 últimos borrosos hasta que te apuntas) |
+| «Tres pasos» | El recorrido del usuario: datos → correo → videollamada |
+| «Este es el correo que te mando» | **Email**: remitente, asunto, preheader y el correo entero (se despliega) |
+| «Lo que estás viendo en @jjn.dzz» | **Redes sociales**: el post con la foto de producto (carrusel que se desliza) y la story |
+| «Hola, soy Jano» | El negocio y su relación con Mejórate |
+| Preguntas frecuentes y Privacidad | Confianza y protección de datos (RGPD) |
+| Botón «Reservar videollamada» | Final del recorrido: la reserva en la web real de Mejórate, con UTM para medir |
 
-## La parte oral (para ti, no se entrega)
-- `campana/parte-oral.pdf`: guion de 4 minutos, las 12 preguntas del banco respondidas, de dónde salen las cifras y preguntas de seguimiento.
-- Para la exposición: lleva el PDF de la presentación en un USB y ten abierta la página de la campaña por si quieres enseñar la landing en directo.
+Otras páginas de la campaña: `guia.html` (la guía que se descarga) y `email.html` (el correo en tamaño real).
+
+## Para preparar las preguntas (para ti)
+- `campana/PREPARACION-ORAL.md` / `parte-oral.pdf`: ideas para responder al banco de preguntas y de dónde salen las cifras (150 suscriptores, 20 reservas, CTR ≥ 1,5 %, conversión ≥ 25 %, clic a reservar ≥ 20 %).
 
 ## Ojo
 - Las redes sociales son una **simulación**: no hay que publicar nada.
-- Si alguien rellena la landing, el aviso te llega por Formspree (asunto «Nuevo suscriptor (guía)»).
+- El formulario funciona de verdad: si alguien se apunta, te llega un aviso por Formspree con el asunto «Nuevo suscriptor (guía)».
 - El enunciado dice «por parejas»: si lo haces solo, confírmalo con el profesor.
