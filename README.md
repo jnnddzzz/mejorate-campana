@@ -16,6 +16,7 @@ Instagram → landing (guía gratis a cambio del correo) → email de bienvenida
 | `campana/guia.html` | El regalo: guía «7 trucos para acertar con la ropa online» (se puede guardar en PDF) |
 | `campana/presentacion.html` y `.pdf` | Presentación de 10 diapositivas (flechas para pasar, F pantalla completa) |
 | `campana/PREPARACION-ORAL.md` | Guion de 4 minutos y respuestas a las 12 preguntas del banco |
+| `campana/COMO-ENTREGAR.md` | Paso a paso: activar Pages, qué entregar y dónde está cada cosa |
 | `campana/export.js` | Regenera las imágenes y el PDF: `node campana/export.js` (usa Playwright) |
 
 Con GitHub Pages activo: `https://jnnddzzz.github.io/mejorate-campana/campana/`
