@@ -1,54 +1,32 @@
-# Cómo entregar el Proyecto 1X02, paso a paso
+# Cómo entregar el Proyecto 1X02
 
-## Paso 1 · Activar GitHub Pages (solo una vez, 2 minutos, desde el ordenador)
-1. Entra en https://github.com/jnnddzzz/mejorate-campana
-2. Arriba, pestaña **Settings** (la del engranaje ⚙️).
-3. En el menú de la izquierda, **Pages** (dentro de «Code and automation»).
-4. En **Build and deployment → Source**, elige **Deploy from a branch**.
-5. En **Branch**, elige **main** y al lado **/ (root)**. Pulsa **Save**.
-6. Espera 1-2 minutos y recarga la página: arriba saldrá «Your site is live at https://jnnddzzz.github.io/mejorate-campana/».
-7. Comprueba que abre: https://jnnddzzz.github.io/mejorate-campana/campana/
+## Qué entregar al profesor
+1. **El enlace de la campaña** (todo en una sola página):
+   **https://jnnddzzz.github.io/mejorate-campana/campana/**
+2. **La presentación en PDF:** `campana/presentacion.pdf` (10 diapositivas).
 
-## Paso 2 · Qué es cada cosa y dónde está
+Texto para la entrega:
+> Proyecto 1X02 · Jano Arribas Díaz. Campaña «Acierta a la primera» para Mejórate, mi asesoría de imagen (@jjn.dzz). La campaña completa, con las tres piezas funcionando, está en una sola página: https://jnnddzzz.github.io/mejorate-campana/campana/ · Adjunto la presentación en PDF.
 
-| Lo que pide el trabajo | Qué es | Dónde está |
-|---|---|---|
-| Redes sociales (foto de producto) | Carrusel de 3 imágenes + story | https://jnnddzzz.github.io/mejorate-campana/campana/redes.html (las imágenes, en la carpeta `campana/redes/`) |
-| Landing page | Página que pide nombre y correo a cambio de la guía | https://jnnddzzz.github.io/mejorate-campana/campana/landing.html |
-| Email marketing | Email de bienvenida | https://jnnddzzz.github.io/mejorate-campana/campana/email.html |
-| (El regalo) | Guía de 7 trucos | https://jnnddzzz.github.io/mejorate-campana/campana/guia.html |
-| Presentación de 8-10 diapositivas | 10 diapositivas | PDF: `campana/presentacion.pdf` · web: https://jnnddzzz.github.io/mejorate-campana/campana/presentacion.html |
-| Preparar la parte oral | Guion y respuestas | `campana/PREPARACION-ORAL.md` (solo para ti, no se entrega) |
-| Todo junto | Índice con todos los enlaces | https://jnnddzzz.github.io/mejorate-campana/campana/ |
+## Qué hay en la página (en el orden del enunciado)
+| Sección | Lo que pide el enunciado |
+|---|---|
+| 01 Briefing | Negocio, público y objetivo |
+| 02 De la web a la campaña | Cómo se relaciona con la web de Mejórate |
+| 03 Identidad | Mismo objetivo, mensaje e identidad visual en las 3 piezas |
+| 04 Recorrido | Esquema del recorrido del usuario |
+| 05 Foto | Fotografía de producto propia (con la cuadrícula de tercios) |
+| 06 Redes | Publicación simulada en Instagram: perfil, carrusel que se desliza y story |
+| 07 Landing | La landing funcionando dentro de un móvil (recoge datos a cambio de la guía) |
+| 08 Email | El email en la bandeja y abierto, con asunto, estructura y segmentación |
+| 09 Medición | 3 indicadores y el embudo de cifras |
+| 10 Presentación | La presentación dentro de la página + descarga en PDF |
 
-## Paso 3 · Qué entregar al profesor
-Si no os ha dicho otra cosa (plataforma, Moodle, Classroom…), entrega:
-1. **El PDF de la presentación** (`presentacion.pdf`). Es lo principal.
-2. **Un enlace al índice de la campaña**: https://jnnddzzz.github.io/mejorate-campana/campana/ (desde ahí se ven las tres piezas funcionando).
-3. Si te lo piden por separado: las imágenes del post (`post-1.png`, `post-2.png`, `post-3.png`, `story.png`), las simulaciones (`campana/img/sim-*.png`) y el enlace de la landing y del email.
-
-Texto que puedes poner al entregar:
-> Proyecto 1X02 · Jano Arribas Díaz. Campaña «Acierta a la primera» para Mejórate (asesoría de imagen @jjn.dzz). Presentación en PDF adjunta. Las tres piezas funcionando: https://jnnddzzz.github.io/mejorate-campana/campana/
-
-## Paso 4 · Las redes sociales son una simulación
-No hay que publicar nada. La publicación está simulada en el móvil (perfil con el enlace en la bio, carrusel en el feed y story con sticker de enlace) en la página de redes y en la diapositiva 6. Si el profesor pregunta: «Es una simulación de cómo se publicaría; las imágenes están listas a tamaño real (1080×1350 y 1080×1920) y el texto, la bio y los enlaces con UTM, preparados».
-
-## Paso 5 · El email (para enseñarlo funcionando, opcional)
-En clase basta con abrir el enlace del email. Si quieres que se envíe de verdad a quien se apunta:
-1. Crea cuenta gratis en https://www.mailerlite.com
-2. **Automatizaciones → Nueva → Cuando un suscriptor se une a un grupo** (grupo «Guía Acierta»).
-3. Añade un email: **Editor HTML personalizado** y pega el contenido de `campana/email-plantilla.html` (la plantilla con etiquetas; `email.html` es la vista previa con datos de ejemplo).
-4. Asunto: «{$name}, tu guía para acertar a la primera ya está aquí». Preheader: «7 trucos para dejar de devolver ropa (y un regalo de 20 minutos)».
-5. Crea un campo personalizado `mejora` para que funcione la etiqueta {$mejora}.
-6. Envíate una prueba a tu correo. (Ahora mismo las altas de la landing te llegan por Formspree; para que entren solas en MailerLite habría que conectar la landing a MailerLite. Si quieres, lo hago.)
-
-## Paso 6 · El día de la exposición
-- Lleva el **PDF en un USB** y el enlace de la presentación web por si acaso (en la web, flechas para pasar y tecla F para pantalla completa).
-- Ten abierta en el móvil la landing para enseñar cómo se ve.
-- 4 minutos: sigue el guion de `PREPARACION-ORAL.md` (unos 25 segundos por diapositiva).
-- 6 minutos de preguntas: el profesor elige una de cada bloque (email, landing, redes, foto). Las 12 respuestas y las cifras están en `PREPARACION-ORAL.md`.
+## La parte oral (para ti, no se entrega)
+- `campana/parte-oral.pdf`: guion de 4 minutos, las 12 preguntas del banco respondidas, de dónde salen las cifras y preguntas de seguimiento.
+- Para la exposición: lleva el PDF de la presentación en un USB y ten abierta la página de la campaña por si quieres enseñar la landing en directo.
 
 ## Ojo
-- **La foto:** el trabajo dice que la foto de producto tiene que ser tuya. La de la campaña (cuero negro, pared naranja) es tuya. Si el profesor esperaba una foto hecha expresamente para este trabajo, haz otra igual (luz de día, pared lisa, cuerpo entero) y te la cambio en todas las piezas.
-- **Por parejas:** el enunciado dice por parejas. Si lo haces solo, confírmalo con el profesor.
-- **Las altas de la landing** llegan al mismo Formspree de las reservas (asunto «Nuevo suscriptor (guía)»). Si te escribe el profesor para probarla, te llegará a ti.
+- Las redes sociales son una **simulación**: no hay que publicar nada.
+- Si alguien rellena la landing, el aviso te llega por Formspree (asunto «Nuevo suscriptor (guía)»).
+- El enunciado dice «por parejas»: si lo haces solo, confírmalo con el profesor.

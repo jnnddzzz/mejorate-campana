@@ -64,6 +64,15 @@ const PAGES = "https://jnnddzzz.github.io/mejorate-campana/";
   await s.pdf({ path: path.join(dir, "presentacion.pdf"), width: "1920px", height: "1080px", printBackground: true });
   }
 
+  // 5 · Parte oral en PDF (A4)
+  const o = await browser.newPage();
+  await o.goto(url("parte-oral.html"));
+  await o.evaluate(() => document.fonts.ready);
+  await o.waitForTimeout(400);
+  await o.pdf({ path: path.join(dir, "parte-oral.pdf"), format: "A4", printBackground: true, preferCSSPageSize: true,
+    displayHeaderFooter: true, headerTemplate: "<span></span>",
+    footerTemplate: '<div style="width:100%;font-size:8px;color:#888;text-align:center;font-family:Inter,sans-serif">Parte oral · Acierta a la primera · <span class="pageNumber"></span> / <span class="totalPages"></span></div>' });
+
   await browser.close();
   console.log("Listo");
 })();

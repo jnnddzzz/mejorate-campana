@@ -4,11 +4,8 @@
 <p align="center"><b>Proyecto 1X02 · Una campaña, tres piezas</b> · Marketing Digital · IES Las Salinas<br>Jano Arribas Díaz · campaña para <b>Mejórate</b>, la asesoría de imagen de <b>@jjn.dzz</b></p>
 
 <p align="center">
-  <a href="https://jnnddzzz.github.io/mejorate-campana/campana/"><b>Ver la campaña</b></a> ·
-  <a href="campana/presentacion.pdf"><b>Presentación (PDF)</b></a> ·
-  <a href="https://jnnddzzz.github.io/mejorate-campana/campana/landing.html">Landing</a> ·
-  <a href="https://jnnddzzz.github.io/mejorate-campana/campana/email.html">Email</a> ·
-  <a href="https://jnnddzzz.github.io/mejorate-campana/campana/redes.html">Redes</a>
+  <a href="https://jnnddzzz.github.io/mejorate-campana/campana/"><b>👉 Ver la campaña completa (una sola página)</b></a><br>
+  <a href="campana/presentacion.pdf">Presentación (PDF)</a> · <a href="https://jnnddzzz.github.io/mejorate/">Web de Mejórate</a>
 </p>
 
 ---
@@ -31,9 +28,11 @@ Un carrusel de Instagram con la foto de producto lleva a una landing que regala 
 ```
 
 ## Las tres piezas
+Todas se ven y se pueden probar en la página única [`campana/index.html`](campana/index.html). Los archivos de cada una:
+
 | Pieza | Qué es | Archivo |
 |---|---|---|
-| 1 · Redes sociales | Simulación en Instagram: carrusel 4:5 (3 imágenes), story 9:16 con sticker de enlace, bio y texto del post | [`campana/redes.html`](campana/redes.html) · [`campana/redes/`](campana/redes) |
+| 1 · Redes sociales | Simulación en Instagram: carrusel 4:5 (3 imágenes), story 9:16 con sticker de enlace, bio y texto del post | [`campana/redes/`](campana/redes) |
 | 2 · Landing page | Pide nombre, correo y qué quiere mejorar (con consentimiento) a cambio de la guía. Pensada para móvil | [`campana/landing.html`](campana/landing.html) |
 | 3 · Email marketing | Bienvenida automática: cabecera, cuerpo, botón y pie. Asunto y preheader personalizados | [`campana/email.html`](campana/email.html) · plantilla: [`email-plantilla.html`](campana/email-plantilla.html) |
 | El regalo | Guía de 7 trucos (se puede guardar en PDF) | [`campana/guia.html`](campana/guia.html) |
@@ -51,10 +50,11 @@ Embudo: 40 000 de alcance × 1,5 % = 600 visitas × 25 % = **150 suscriptores** 
 | Archivo | Qué es |
 |---|---|
 | `campana/presentacion.pdf` · `.html` | Presentación de 10 diapositivas (en la web: flechas para pasar, F pantalla completa) |
-| `campana/PREPARACION-ORAL.md` | Guion de 4 minutos y respuestas a las 12 preguntas del banco |
+| `campana/index.html` | **La página única** con todo el proyecto en el orden del enunciado |
+| `campana/parte-oral.pdf` · `PREPARACION-ORAL.md` | Parte oral: guion de 4 minutos y respuestas a las 12 preguntas del banco |
 | `campana/COMO-ENTREGAR.md` | Paso a paso: qué entregar y dónde está cada cosa |
 | `campana/img/` | Simulaciones en el móvil y capturas para la presentación |
-| `campana/export.js` | Regenera imágenes y PDF: `node campana/export.js` (Playwright) |
+| `campana/export.js` · `oral.py` | Regeneran imágenes y PDF: `python3 campana/oral.py` y `node campana/export.js` |
 
 ---
 
