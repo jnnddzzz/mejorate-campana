@@ -25,18 +25,13 @@
 Si no os ha dicho otra cosa (plataforma, Moodle, Classroom…), entrega:
 1. **El PDF de la presentación** (`presentacion.pdf`). Es lo principal.
 2. **Un enlace al índice de la campaña**: https://jnnddzzz.github.io/mejorate-campana/campana/ (desde ahí se ven las tres piezas funcionando).
-3. Si te lo piden por separado: las imágenes del post (`post-1.png`, `post-2.png`, `post-3.png`, `story.png`) y el enlace de la landing y del email.
+3. Si te lo piden por separado: las imágenes del post (`post-1.png`, `post-2.png`, `post-3.png`, `story.png`), las simulaciones (`campana/img/sim-*.png`) y el enlace de la landing y del email.
 
 Texto que puedes poner al entregar:
 > Proyecto 1X02 · Jano Arribas Díaz. Campaña «Acierta a la primera» para Mejórate (asesoría de imagen @jjn.dzz). Presentación en PDF adjunta. Las tres piezas funcionando: https://jnnddzzz.github.io/mejorate-campana/campana/
 
-## Paso 4 · Publicar el post en Instagram (recomendado: así es una publicación real)
-1. Descarga las 4 imágenes desde la página de redes (botón «Descargar» debajo de cada una) o desde GitHub, carpeta `campana/redes/`.
-2. En Instagram, nueva publicación → selecciona **post-1, post-2 y post-3 en ese orden** (carrusel).
-3. Copia el texto con el botón «Copiar texto» de la página de redes y pégalo.
-4. Cambia la bio y pon el enlace de la landing (está en la página de redes, «Copiar bio»).
-5. Sube `story.png` como story y añade el **sticker de enlace** con la URL de la story (también en la página de redes). Escribe en el sticker «GUÍA GRATIS» y colócalo encima del sticker dibujado.
-6. Haz captura del post publicado: te sirve para enseñarlo y para medir (Instagram → Estadísticas).
+## Paso 4 · Las redes sociales son una simulación
+No hay que publicar nada. La publicación está simulada en el móvil (perfil con el enlace en la bio, carrusel en el feed y story con sticker de enlace) en la página de redes y en la diapositiva 6. Si el profesor pregunta: «Es una simulación de cómo se publicaría; las imágenes están listas a tamaño real (1080×1350 y 1080×1920) y el texto, la bio y los enlaces con UTM, preparados».
 
 ## Paso 5 · El email (para enseñarlo funcionando, opcional)
 En clase basta con abrir el enlace del email. Si quieres que se envíe de verdad a quien se apunta:

@@ -1,27 +1,61 @@
-# Mejórate · Campaña «Acierta a la primera» (Proyecto 1X02)
+<p align="center"><img src="campana/img/portada-readme.jpg" alt="Campaña Acierta a la primera: post, story, landing, email y reserva" width="100%"></p>
 
-Copia de la web [Mejórate](https://github.com/jnnddzzz/mejorate) de **jjn.dzz** (Jano Arribas Díaz) con la campaña del
-**Proyecto 1X02 · Una campaña, tres piezas** (Marketing Digital). La web original no se toca: esta es una copia aparte.
+<h1 align="center">Acierta a la primera</h1>
+<p align="center"><b>Proyecto 1X02 · Una campaña, tres piezas</b> · Marketing Digital · IES Las Salinas<br>Jano Arribas Díaz · campaña para <b>Mejórate</b>, la asesoría de imagen de <b>@jjn.dzz</b></p>
 
-## La campaña: carpeta `campana/`
+<p align="center">
+  <a href="https://jnnddzzz.github.io/mejorate-campana/campana/"><b>Ver la campaña</b></a> ·
+  <a href="campana/presentacion.pdf"><b>Presentación (PDF)</b></a> ·
+  <a href="https://jnnddzzz.github.io/mejorate-campana/campana/landing.html">Landing</a> ·
+  <a href="https://jnnddzzz.github.io/mejorate-campana/campana/email.html">Email</a> ·
+  <a href="https://jnnddzzz.github.io/mejorate-campana/campana/redes.html">Redes</a>
+</p>
 
-Instagram → landing (guía gratis a cambio del correo) → email de bienvenida → reserva de la videollamada gratis.
+---
 
+## La campaña en una frase
+Un carrusel de Instagram con la foto de producto lleva a una landing que regala la guía **«7 trucos para acertar con la ropa online»** a cambio del nombre y el correo; el email de bienvenida entrega la guía y lleva a reservar la **videollamada gratis de 20 minutos**.
+
+| | Briefing |
+|---|---|
+| **Negocio** | Mejórate: asesoría de imagen masculina (ropa, colorimetría y barbería), online y en Cádiz |
+| **Público** | Hombres de 16 a 40 años que compran ropa online y la devuelven porque no les queda bien |
+| **Objetivo** | 150 suscriptores en 4 semanas y 20 reservas de la videollamada gratis |
+| **Mensaje** | «Deja de devolver ropa. Acierta a la primera.» |
+| **Identidad** | Negro `#060607`, ámbar `#E1A14A` (sale de la pared de la foto), hueso `#F3F1EC` · Instrument Serif, Inter y JetBrains Mono |
+
+## Recorrido del usuario
+```
+ Instagram (carrusel + story)  →  Landing (guía gratis)  →  Email de bienvenida  →  Reserva de la videollamada
+        ATRAER                         CONVERTIR                  FIDELIZAR                  OBJETIVO
+```
+
+## Las tres piezas
+| Pieza | Qué es | Archivo |
+|---|---|---|
+| 1 · Redes sociales | Simulación en Instagram: carrusel 4:5 (3 imágenes), story 9:16 con sticker de enlace, bio y texto del post | [`campana/redes.html`](campana/redes.html) · [`campana/redes/`](campana/redes) |
+| 2 · Landing page | Pide nombre, correo y qué quiere mejorar (con consentimiento) a cambio de la guía. Pensada para móvil | [`campana/landing.html`](campana/landing.html) |
+| 3 · Email marketing | Bienvenida automática: cabecera, cuerpo, botón y pie. Asunto y preheader personalizados | [`campana/email.html`](campana/email.html) |
+| El regalo | Guía de 7 trucos (se puede guardar en PDF) | [`campana/guia.html`](campana/guia.html) |
+
+## Cómo se mide
+| Indicador | Fórmula | Objetivo |
+|---|---|---|
+| CTR de redes | clics en el enlace ÷ alcance | ≥ 1,5 % |
+| Conversión de la landing | altas ÷ visitas | ≥ 25 % |
+| Clic a reservar del email | clics en «Reservar» ÷ emails entregados | ≥ 20 % |
+
+Embudo: 40 000 de alcance × 1,5 % = 600 visitas × 25 % = **150 suscriptores** × 20 % = 30 clics → **20 reservas**. Todos los enlaces llevan UTM (`utm_campaign=acierta`).
+
+## Archivos
 | Archivo | Qué es |
 |---|---|
-| `campana/index.html` | Índice con todas las piezas |
-| `campana/redes.html` y `campana/redes/*.png` | **Pieza 1:** carrusel de Instagram (3 × 1080×1350) y story (1080×1920), con texto, bio y enlaces |
-| `campana/landing.html` | **Pieza 2:** landing que recoge nombre, correo y qué quiere mejorar a cambio de la guía |
-| `campana/email.html` | **Pieza 3:** email de bienvenida (HTML para MailerLite / Mailchimp; asunto y preheader en el comentario de arriba) |
-| `campana/guia.html` | El regalo: guía «7 trucos para acertar con la ropa online» (se puede guardar en PDF) |
-| `campana/presentacion.html` y `.pdf` | Presentación de 10 diapositivas (flechas para pasar, F pantalla completa) |
+| `campana/presentacion.pdf` · `.html` | Presentación de 10 diapositivas (en la web: flechas para pasar, F pantalla completa) |
 | `campana/PREPARACION-ORAL.md` | Guion de 4 minutos y respuestas a las 12 preguntas del banco |
-| `campana/COMO-ENTREGAR.md` | Paso a paso: activar Pages, qué entregar y dónde está cada cosa |
-| `campana/export.js` | Regenera las imágenes y el PDF: `node campana/export.js` (usa Playwright) |
+| `campana/COMO-ENTREGAR.md` | Paso a paso: qué entregar y dónde está cada cosa |
+| `campana/img/` | Simulaciones en el móvil y capturas para la presentación |
+| `campana/export.js` | Regenera imágenes y PDF: `node campana/export.js` (Playwright) |
 
-Con GitHub Pages activo: `https://jnnddzzz.github.io/mejorate-campana/campana/`
+---
 
-## La web (igual que la original)
-- Abre `index.html` en el navegador para verla.
-- Configuración (teléfono, horario, reservas): bloque `CONFIG` al principio de `js/main.js`. Reservas: `RESERVAS.md`.
-- El briefing completo está en `CLAUDE.md`.
+<sub>El resto del repositorio es una copia de la web de Mejórate (`index.html`, `css/`, `js/`), en la que termina el recorrido. La web original está en <a href="https://github.com/jnnddzzz/mejorate">jnnddzzz/mejorate</a> y no se ha modificado. Briefing completo del proyecto: <code>CLAUDE.md</code>.</sub>

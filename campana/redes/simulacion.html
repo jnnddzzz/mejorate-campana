@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Simulación · cómo se vería la campaña en el móvil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* Simulación de las piezas en el móvil (red social genérica tipo Instagram y bandeja de correo).
+       Cada pantalla mide 390×844; export.js las guarda en PNG. */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #222; display: flex; gap: 40px; padding: 40px; font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    .phone { width: 390px; height: 844px; background: #000; color: #f5f5f5; position: relative; overflow: hidden; flex: none; }
+    .status { height: 44px; display: flex; justify-content: space-between; align-items: center; padding: 0 26px; font-size: 15px; font-weight: 600; }
+    .status i { font-style: normal; letter-spacing: 1px; font-size: 12px; }
+    .avatar { border-radius: 50%; background: #111113; display: grid; place-items: center; font-family: "Instrument Serif", Georgia, serif; font-style: italic; color: #e1a14a; flex: none; }
+    .ring { padding: 2px; border-radius: 50%; background: linear-gradient(45deg, #e1a14a, #c9d3e0, #e1a14a); }
+    .ring .avatar { border: 2px solid #000; }
+    svg { width: 24px; height: 24px; fill: none; stroke: #f5f5f5; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Perfil */
+    .top { display: flex; justify-content: space-between; align-items: center; padding: 6px 16px 10px; }
+    .top b { font-size: 21px; }
+    .prof { display: flex; align-items: center; gap: 22px; padding: 4px 16px 10px; }
+    .prof .avatar { width: 86px; height: 86px; font-size: 52px; }
+    .prof .name { font-weight: 600; font-size: 15px; }
+    .prof .cat { color: #a8a8a8; font-size: 14px; }
+    .bio { padding: 0 16px; font-size: 14px; line-height: 1.4; }
+    .bio .link { color: #e0f1ff; display: flex; align-items: center; gap: 6px; margin-top: 4px; font-weight: 600; }
+    .bio .link svg { width: 15px; height: 15px; }
+    .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 14px 16px; }
+    .btns span { background: #262626; border-radius: 9px; text-align: center; padding: 8px; font-size: 14px; font-weight: 600; }
+    .hl { display: flex; gap: 16px; padding: 2px 16px 14px; }
+    .hl div { text-align: center; font-size: 12px; }
+    .hl .c { width: 62px; height: 62px; border-radius: 50%; border: 1px solid #333; padding: 3px; margin-bottom: 5px; }
+    .hl .c span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: #dea049; color: #140d04; font-family: "Instrument Serif", Georgia, serif; font-size: 18px; font-style: italic; }
+    .hl .c span.dark { background: #1a1a1c; color: #e1a14a; }
+    .tabs { display: flex; justify-content: space-around; border-top: 1px solid #262626; }
+    .tabs span { padding: 10px; border-bottom: 1px solid transparent; }
+    .tabs span.on { border-color: #f5f5f5; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .grid div { aspect-ratio: 3 / 5; background-size: cover; background-position: center; position: relative; }
+    .grid div.pin { background-color: #dea049; background-size: contain; background-repeat: no-repeat; }
+    .grid .pin::after { content: "📌"; position: absolute; right: 6px; top: 5px; font-size: 12px; }
+    .grid .multi::before { content: "❐"; position: absolute; right: 7px; top: 22px; font-size: 13px; }
+
+    /* Post */
+    .head { display: flex; align-items: center; gap: 10px; padding: 8px 12px; }
+    .head .avatar { width: 34px; height: 34px; font-size: 22px; }
+    .head b { font-size: 14px; }
+    .head small { display: block; font-size: 12px; color: #a8a8a8; font-weight: 400; }
+    .head .more { margin-left: auto; font-size: 18px; }
+    .media { position: relative; }
+    .media img { width: 390px; height: 487.5px; display: block; }
+    .count { position: absolute; right: 12px; top: 12px; background: rgba(0,0,0,.6); border-radius: 99px; font-size: 12px; padding: 3px 9px; }
+    .acts { display: flex; gap: 16px; padding: 10px 12px 6px; align-items: center; }
+    .acts .save { margin-left: auto; }
+    .dots { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; top: 600px; }
+    .dots i { width: 6px; height: 6px; border-radius: 50%; background: #555; }
+    .dots i.on { background: #e1a14a; }
+    .cap { padding: 4px 12px; font-size: 14px; line-height: 1.4; }
+    .cap .muted { color: #a8a8a8; }
+    .nav { position: absolute; left: 0; right: 0; bottom: 0; height: 74px; border-top: 1px solid #262626; display: flex; justify-content: space-around; padding-top: 12px; background: #000; }
+
+    /* Story */
+    .story img { position: absolute; inset: 0; width: 390px; height: 693px; top: 50px; }
+    .story .bars { position: absolute; top: 56px; left: 8px; right: 8px; display: flex; gap: 4px; z-index: 2; }
+    .story .bars i { flex: 1; height: 2.5px; border-radius: 2px; background: rgba(255,255,255,.4); }
+    .story .bars i.on { background: #fff; }
+    .story .who { position: absolute; top: 68px; left: 12px; display: flex; align-items: center; gap: 8px; z-index: 2; font-size: 14px; font-weight: 600; color: #140d04; }
+    .story .who .avatar { width: 32px; height: 32px; font-size: 20px; }
+    .story .who small { font-weight: 400; color: rgba(20,13,4,.65); }
+    .story .tap { position: absolute; left: 50%; top: 668px; transform: translateX(-50%); width: 150px; height: 46px; border: 2px dashed #fff; border-radius: 14px; z-index: 2; }
+    .story .tip { position: absolute; left: 50%; top: 625px; transform: translateX(-50%); background: #fff; color: #111; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 8px; white-space: nowrap; z-index: 2; }
+    .story .reply { position: absolute; left: 12px; right: 12px; bottom: 30px; display: flex; gap: 14px; align-items: center; }
+    .story .reply span { flex: 1; border: 1px solid rgba(255,255,255,.5); border-radius: 99px; padding: 11px 16px; font-size: 14px; color: #ddd; }
+
+    /* Bandeja de correo */
+    .mail { background: #111; }
+    .mail .search { margin: 6px 14px 12px; background: #2a2a2d; border-radius: 99px; padding: 12px 18px; font-size: 15px; color: #aaa; display: flex; justify-content: space-between; }
+    .mail .label { font-size: 12px; color: #aaa; padding: 6px 18px; }
+    .row { display: grid; grid-template-columns: 42px 1fr auto; gap: 12px; padding: 12px 16px; }
+    .row .av { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 17px; }
+    .row .from { font-size: 15.5px; }
+    .row .subj { font-size: 14px; margin-top: 1px; }
+    .row .pre { font-size: 14px; color: #9a9a9a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 270px; }
+    .row time { font-size: 12px; color: #9a9a9a; }
+    .row.new { background: rgba(225,161,74,.12); }
+    .row.new .from, .row.new .subj, .row.new time { font-weight: 700; color: #fff; }
+    .row.old { opacity: .55; }
+    .fab { position: absolute; right: 16px; bottom: 96px; background: #3a2a14; color: #f4d9b0; border-radius: 16px; padding: 16px 20px; font-weight: 600; font-size: 15px; }
+  </style>
+</head>
+<body>
+  <!-- 1 · PERFIL: bio con el enlace a la landing y el carrusel fijado -->
+  <div class="phone" id="sim-perfil">
+    <div class="status"><span>20:31</span><i>●●●● 5G ▮</i></div>
+    <div class="top"><b>jjn.dzz</b><span style="display:flex;gap:18px"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></div>
+    <div class="prof">
+      <div class="ring"><div class="avatar" style="width:86px;height:86px;font-size:52px">j</div></div>
+      <div><p class="name">Jano Arribas Díaz</p><p class="cat">Asesor de imagen</p></div>
+    </div>
+    <div class="bio">
+      <p>Jano · Asesor de imagen 👔<br>Cada cuerpo, su estilo. Online y en Cádiz<br>📦 Guía gratis: deja de devolver ropa ↓</p>
+      <p class="link"><svg viewBox="0 0 24 24" style="stroke:#e0f1ff"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>jnnddzzz.github.io/mejorate-campana/…</p>
+    </div>
+    <div class="btns"><span>Editar perfil</span><span>Compartir perfil</span></div>
+    <div class="hl">
+      <div><div class="c"><span>Guía</span></div>Guía gratis</div>
+      <div><div class="c"><span class="dark">looks</span></div>Looks</div>
+      <div><div class="c"><span class="dark">tips</span></div>Trucos</div>
+      <div><div class="c"><span class="dark">cita</span></div>Reservar</div>
+    </div>
+    <div class="tabs"><span class="on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span><span><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><span><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c1.5-3.5 4-5 7-5s5.5 1.5 7 5"/></svg></span></div>
+    <div class="grid">
+      <div class="pin multi" style="background-image:url(post-1.png)"></div>
+      <div style="background-image:url(../../img/fotos/thumb/jano-1810.jpg)"></div>
+      <div style="background-image:url(../../img/fotos/thumb/jano-8663.jpg)"></div>
+      <div style="background-image:url(../../img/fotos/thumb/jano-4873.jpg)"></div>
+      <div style="background-image:url(../../img/fotos/thumb/jano-0518.jpg)"></div>
+      <div style="background-image:url(../../img/fotos/thumb/jano-2074.jpg)"></div>
+    </div>
+  </div>
+
+  <!-- 2 · POST: carrusel en el feed -->
+  <div class="phone" id="sim-post">
+    <div class="status"><span>20:31</span><i>●●●● 5G ▮</i></div>
+    <div class="head">
+      <div class="ring"><div class="avatar">j</div></div>
+      <div><b>jjn.dzz</b><small>Cádiz, España</small></div><span class="more">•••</span>
+    </div>
+    <div class="media"><img src="post-1.png" alt=""><span class="count">1/3</span></div>
+    <div class="acts">
+      <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3.3-6.5L20 4l-1 3.6A8 8 0 0 1 20 12z"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>
+      <svg class="save" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+    </div>
+    <div class="dots"><i class="on"></i><i></i><i></i></div>
+    <p class="cap"><b>jjn.dzz</b> ¿Cuántas veces has devuelto ropa este año? 📦 Pides tu talla de siempre y llega grande, corta o rara de hombros. No eres tú: es que la talla no es una medida… <span class="muted">más</span></p>
+    <p class="cap" style="color:#e0f1ff">🔗 Enlace en mi bio · #asesoriadeimagen #modahombre</p>
+    <p class="cap muted" style="font-size:12px">Hace 1 minuto</p>
+    <div class="nav"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><div class="avatar" style="width:26px;height:26px;font-size:16px;border:1.5px solid #fff">j</div></div>
+  </div>
+
+  <!-- 3 · STORY con sticker de enlace -->
+  <div class="phone story" id="sim-story">
+    <div class="status"><span>20:32</span><i>●●●● 5G ▮</i></div>
+    <img src="story.png" alt="">
+    <div class="bars"><i class="on"></i><i></i></div>
+    <div class="who"><div class="avatar">j</div>jjn.dzz <small>2 min</small></div>
+    <div class="reply"><span>Enviar mensaje</span><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></div>
+  </div>
+
+  <!-- 4 · BANDEJA DE ENTRADA: el email llega al momento -->
+  <div class="phone mail" id="sim-bandeja">
+    <div class="status"><span>20:34</span><i>●●●● 5G ▮</i></div>
+    <div class="search"><span>☰ &nbsp; Buscar en el correo</span><span style="color:#e1a14a">Á</span></div>
+    <p class="label">Principal</p>
+    <div class="row new"><div class="av" style="background:#111113;color:#e1a14a;font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:26px;border:1px solid #333">j</div>
+      <div><p class="from">Jano de jjn.dzz</p><p class="subj">Álex, tu guía para acertar a la primera ya está aquí</p><p class="pre">7 trucos para dejar de devolver ropa (y un regalo de 20 minutos)</p></div><time>20:34</time></div>
+    <div class="row old"><div class="av" style="background:#3c6e4a">T</div><div><p class="from">Tienda online</p><p class="subj">Tu devolución se ha procesado</p><p class="pre">Hemos recibido el paquete y te reembolsaremos…</p></div><time>18:02</time></div>
+    <div class="row old"><div class="av" style="background:#4a4f8c">U</div><div><p class="from">Universidad</p><p class="subj">Horario de exámenes</p><p class="pre">Ya está publicado el calendario de…</p></div><time>12:47</time></div>
+    <div class="row old"><div class="av" style="background:#7a4a6e">M</div><div><p class="from">Mamá</p><p class="subj">Fotos del finde</p><p class="pre">Te mando las fotos que hicimos el…</p></div><time>ayer</time></div>
+    <div class="row old"><div class="av" style="background:#6e6a3c">P</div><div><p class="from">Paquetería</p><p class="subj">Tu pedido está en reparto</p><p class="pre">El repartidor llegará entre las…</p></div><time>ayer</time></div>
+    <div class="fab">✎ Redactar</div>
+  </div>
+</body>
+</html>

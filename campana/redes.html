@@ -15,6 +15,7 @@
     .row { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x mandatory; }
     .row figure { flex: none; scroll-snap-align: start; }
     .row img { height: 460px; width: auto; border-radius: 14px; }
+    .sims img { height: 520px; border-radius: 30px; border: 6px solid #1d1d20; }
     .row figcaption { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 8px; }
     .row a { font-family: var(--mono); font-size: 12px; color: var(--amber); margin-left: 6px; }
     .grid { display: grid; gap: 18px; margin-top: 34px; }
@@ -32,7 +33,13 @@
   <div class="wrap">
     <a class="logo" href="index.html">jjn<span>.</span>dzz</a>
     <h1 class="serif">Pieza 1 · <em class="chrome">Instagram</em></h1>
-    <p class="intro">Carrusel de 3 imágenes (1080×1350, formato 4:5) para el feed y una story (1080×1920) con sticker de enlace. Las imágenes están listas para subir: toca «Descargar».</p>
+    <p class="intro">Simulación de la publicación: carrusel de 3 imágenes (1080×1350, formato 4:5) para el feed y una story (1080×1920) con sticker de enlace. Primero, cómo se vería en el móvil; debajo, las imágenes a tamaño real.</p>
+    <div class="row sims">
+      <figure><img src="img/sim-perfil.png" alt="Simulación del perfil con la bio y el enlace"><figcaption>Perfil · bio con el enlace</figcaption></figure>
+      <figure><img src="img/sim-post.png" alt="Simulación del carrusel en el feed"><figcaption>Carrusel en el feed</figcaption></figure>
+      <figure><img src="img/sim-story.png" alt="Simulación de la story"><figcaption>Story con sticker de enlace</figcaption></figure>
+    </div>
+    <h2 class="serif" style="font-size:34px;margin:30px 0 14px">Las piezas a tamaño real</h2>
 
     <div class="row">
       <figure><img src="redes/post-1.png" alt="Carrusel 1: foto de producto y titular"><figcaption>Carrusel 1/3 · portada <a href="redes/post-1.png" download>Descargar</a></figcaption></figure>
@@ -73,7 +80,7 @@ Cada cuerpo, su estilo. Online y en Cádiz
       </section>
 
       <section class="box">
-        <h2>Publicación</h2>
+        <h2>Publicación (simulada)</h2>
         <ul>
           <li>Carrusel: martes a las 20:30. Story: el mismo día a las 21:00 y repetir el jueves.</li>
           <li>Fijar el carrusel arriba del perfil las 4 semanas de la campaña.</li>

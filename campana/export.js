@@ -24,6 +24,15 @@ const PAGES = "https://jnnddzzz.github.io/mejorate-campana/";
     await p.locator("#" + id).screenshot({ path: path.join(dir, "redes", id + ".png") });
   }
 
+  // 1b · Simulación en el móvil (perfil, post, story y bandeja de correo)
+  const sim = await browser.newPage({ viewport: { width: 1800, height: 1000 }, deviceScaleFactor: 2 });
+  await sim.goto(url("redes/simulacion.html"));
+  await sim.evaluate(() => document.fonts.ready);
+  await sim.waitForTimeout(300);
+  for (const id of ["sim-perfil", "sim-post", "sim-story", "sim-bandeja"]) {
+    await sim.locator("#" + id).screenshot({ path: path.join(dir, "img", id + ".png") });
+  }
+
   // 2 · Landing en el móvil (arriba y formulario) y gracias
   const m = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await m.goto(url("landing.html"));

@@ -9,7 +9,7 @@ Un carrusel de Instagram con la foto de producto lleva a una landing que regala 
 | | Redes sociales | Landing page | Email |
 |---|---|---|---|
 | Papel | Atraer | Convertir | Fidelizar y llevar a reservar |
-| Pieza | Carrusel 4:5 + story | `campana/landing.html` | `campana/email.html` |
+| Pieza | Carrusel 4:5 + story (simulados) | `campana/landing.html` | `campana/email.html` |
 | Llamada a la acción | «Enlace en mi bio» / sticker | «Quiero mi guía gratis» | «Abrir mi guía» → «Reservar mi videollamada gratis» |
 | Indicador | CTR ≥ 1,5 % | Conversión ≥ 25 % | Clic a reservar ≥ 20 % |
 
@@ -132,6 +132,9 @@ Una sola: **dejar su nombre y su correo para descargar la guía.**
 | Clic a reservar del email | clics en «Reservar» ÷ emails entregados × 100 | ≥ 20 % | MailerLite / Mailchimp + hoja de reservas (`utm_campaign=acierta`) |
 
 Extra: tasa de apertura del email (≥ 50 %) y el resultado final, **reservas que vienen de la campaña** (objetivo 20).
+
+### Es una simulación
+Las piezas de redes no se han publicado: es una simulación de cómo se verían en Instagram (diapositiva 6). Las imágenes, el texto, la bio y los enlaces con UTM están listos para publicar tal cual.
 
 ### De dónde salen las cifras
 Son **objetivos** (lo que espero conseguir), no resultados: la campaña aún no se ha lanzado. Salen de un embudo en el que cada paso alimenta al siguiente:

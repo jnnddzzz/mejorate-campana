@@ -40,7 +40,8 @@
     #s1 .meta { position: absolute; left: 110px; bottom: 90px; font-family: var(--mono); font-size: 22px; letter-spacing: .08em; }
     #s1 .eyebrow { color: #140d04; }
     #s1 .eyebrow::before { background: #140d04; }
-    #s1::after, #s10::after { color: rgba(20,13,4,.5); }
+    #s1::after { display: none; }
+    #s10::after { color: rgba(20,13,4,.5); }
 
     /* 3 · Identidad */
     .swatches { display: flex; gap: 18px; margin-top: 8px; }
@@ -58,7 +59,13 @@
     .step:last-child .n { color: #140d04; }
     .step h3 { font-size: 30px; margin: 14px 0 10px; font-weight: 600; }
     .step p { font-size: 22px; color: #cfccc6; line-height: 1.4; }
-    .under { margin-top: 50px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .step { padding: 18px 18px 26px !important; }
+    .step .th { width: 100%; height: 420px; object-fit: cover; object-position: top; border-radius: 14px; margin-bottom: 18px; border: 1px solid var(--line); }
+    .step .ph { font-family: var(--mono); font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--amber); }
+    .step:last-child .ph { color: #140d04; }
+    .step h3 { display: flex; align-items: baseline; gap: 10px; }
+    .step h3 .n { font-family: var(--serif); font-weight: 400; font-size: 44px; line-height: 1; color: var(--amber); }
+    .step:last-child h3 .n { color: #140d04; }
 
     /* 5 · Foto */
     .photo-wrap { position: absolute; left: 110px; top: 90px; height: 900px; }
@@ -80,10 +87,11 @@
     .notes .box { padding: 28px 32px; }
     .notes .box p, .notes .box li { font-size: 23px; }
     .phone { width: 330px; border-radius: 40px !important; border: 8px solid #1d1d20; }
-    .email-shot { width: 560px; height: 690px; object-fit: cover; object-position: top; border-radius: 18px; }
+    .email-shot { width: 420px; height: 634px; object-fit: cover; object-position: top; border-radius: 18px; }
 
-    .cap-labels { position: absolute; left: 110px; top: 630px; display: flex; gap: 22px; font-family: var(--mono); font-size: 16px; color: var(--amber); letter-spacing: .06em; text-transform: uppercase; }
-    .cap-labels span { display: block; }
+    .cap-labels { position: absolute; left: 110px; top: 912px; display: flex; gap: 22px; font-family: var(--mono); font-size: 16px; color: var(--amber); letter-spacing: .06em; text-transform: uppercase; }
+    .cap-labels span { display: block; width: 293px; text-align: center; }
+    .sim { width: 293px; border-radius: 34px !important; border: 7px solid #1d1d20; }
     .box.caption { position: absolute; left: 110px; top: 690px; width: 1058px; padding: 26px 30px; }
     .box.caption p { font-size: 22px; }
     .box.caption .tags { color: var(--amber); font-family: var(--mono); font-size: 17px; margin-top: 10px; }
@@ -163,18 +171,13 @@
   <!-- 4 · RECORRIDO -->
   <section class="slide" id="s4" data-n="04">
     <span class="eyebrow">Esquema del recorrido</span>
-    <h2 class="t">Un único camino, <em class="chrome">paso a paso.</em></h2>
+    <h2 class="t" style="margin-bottom:10px">Un único camino, <em class="chrome">paso a paso.</em></h2>
     <div class="flow">
-      <div class="step"><span class="n">1</span><h3>Ve el post</h3><p>Carrusel en Instagram con la foto de producto y 3 trucos.</p></div>
-      <div class="step"><span class="n">2</span><h3>Toca el enlace</h3><p>Enlace en la bio + story con sticker «Guía gratis».</p></div>
-      <div class="step"><span class="n">3</span><h3>Se apunta</h3><p>Landing: nombre, correo y qué quiere mejorar.</p></div>
-      <div class="step"><span class="n">4</span><h3>Recibe el email</h3><p>Bienvenida al momento con la guía y una invitación.</p></div>
-      <div class="step"><span class="n">5</span><h3>Reserva</h3><p>Videollamada gratis de 20 min en la web de Mejórate.</p></div>
-    </div>
-    <div class="under">
-      <div class="box"><h3>Atraer</h3><p>Redes sociales · alcance y clics</p></div>
-      <div class="box"><h3>Convertir</h3><p>Landing · datos a cambio de la guía</p></div>
-      <div class="box"><h3>Fidelizar</h3><p>Email · bienvenida y siguiente paso</p></div>
+      <div class="step"><img class="th" src="img/sim-post.png" alt=""><span class="ph">Atraer</span><h3><b class="n">1</b> Ve el post</h3><p>Carrusel en Instagram con la foto de producto y 3 trucos.</p></div>
+      <div class="step"><img class="th" src="img/sim-story.png" alt=""><span class="ph">Atraer</span><h3><b class="n">2</b> Toca el enlace</h3><p>Enlace en la bio o sticker «Guía gratis» en la story.</p></div>
+      <div class="step"><img class="th" src="img/landing-movil-2.png" alt=""><span class="ph">Convertir</span><h3><b class="n">3</b> Se apunta</h3><p>Landing: nombre, correo y qué quiere mejorar.</p></div>
+      <div class="step"><img class="th" src="img/sim-bandeja.png" alt=""><span class="ph">Fidelizar</span><h3><b class="n">4</b> Recibe el email</h3><p>Al momento: la guía y una invitación.</p></div>
+      <div class="step"><img class="th" src="img/web-reserva.png" alt=""><span class="ph">Objetivo</span><h3><b class="n">5</b> Reserva</h3><p>Videollamada gratis de 20 min en la web.</p></div>
     </div>
     <p class="brand">jjn<span>.</span>dzz</p>
   </section>
@@ -198,18 +201,16 @@
   <section class="slide" id="s6" data-n="06">
     <span class="eyebrow">Pieza 1 · Redes sociales</span>
     <h2 class="t" style="max-width:1100px">Instagram: <em class="chrome">carrusel + story.</em></h2>
-    <div class="pieces" style="top:290px">
-      <img src="redes/post-1.png" style="width:262px" alt="Carrusel 1">
-      <img src="redes/post-2.png" style="width:262px" alt="Carrusel 2">
-      <img src="redes/post-3.png" style="width:262px" alt="Carrusel 3">
-      <img src="redes/story.png" style="width:184px" alt="Story">
+    <div class="pieces" style="top:280px">
+      <img class="sim" src="img/sim-perfil.png" alt="Simulación del perfil con el enlace en la bio">
+      <img class="sim" src="img/sim-post.png" alt="Simulación del carrusel en el feed">
+      <img class="sim" src="img/sim-story.png" alt="Simulación de la story con sticker de enlace">
     </div>
-    <p class="cap-labels"><span style="width:262px">1 · Atrae</span><span style="width:262px">2 · Da valor</span><span style="width:262px">3 · Pide la acción</span><span style="width:184px">Story + enlace</span></p>
-    <div class="box caption"><h3>Texto del post</h3><p>¿Cuántas veces has devuelto ropa este año? 📦 Pides tu talla de siempre y llega grande, corta o rara de hombros. No eres tú: la talla no es una medida. Te dejo 3 de mis 7 trucos 👉 Los 7, gratis en mi guía. <b>🔗 Enlace en mi bio</b></p><p class="tags">#asesoriadeimagen #modahombre #estilomasculino #comprarropaonline #cadiz</p></div>
-    <div class="notes" style="top:290px;width:560px">
+    <p class="cap-labels"><span>Bio con el enlace</span><span>Carrusel (1/3)</span><span>Story + sticker</span></p>
+    <div class="notes" style="top:280px;width:600px">
       <div class="box"><h3>Por qué Instagram</h3><p>Es donde está el público (16-40) y donde Jano ya tiene comunidad. El carrusel se guarda y se comparte; la story lleva enlace directo.</p></div>
       <div class="box"><h3>Cómo lleva a la landing</h3><ul><li>Última diapositiva: «Enlace en mi bio».</li><li>Story con sticker de enlace.</li><li>Enlaces con UTM para medir.</li></ul></div>
-      <div class="box"><h3>Cuándo</h3><p>Martes y jueves, 20:00-21:30.</p></div>
+      <div class="box"><h3>Cuándo</h3><p>Martes y jueves, 20:00-21:30. Carrusel fijado arriba del perfil durante las 4 semanas.</p></div>
     </div>
     <p class="brand">jjn<span>.</span>dzz</p>
   </section>
@@ -234,8 +235,8 @@
   <section class="slide" id="s8" data-n="08">
     <span class="eyebrow">Pieza 3 · Email marketing</span>
     <h2 class="t">Bienvenida que <em class="chrome">cumple la promesa.</em></h2>
-    <div class="pieces" style="top:290px"><img class="email-shot" src="img/email.png" alt="Email de bienvenida"></div>
-    <div class="notes" style="top:300px;width:1000px">
+    <div class="pieces" style="top:280px"><img class="sim" src="img/sim-bandeja.png" alt="Simulación de la bandeja de entrada"><img class="email-shot" src="img/email.png" alt="Email de bienvenida"></div>
+    <div class="notes" style="top:280px;width:860px">
       <div class="box"><h3>Asunto y preheader</h3><p><b>«Álex, tu guía para acertar a la primera ya está aquí»</b><br><span class="muted">7 trucos para dejar de devolver ropa (y un regalo de 20 minutos)</span></p></div>
       <div class="box"><h3>Estructura</h3><ul><li><b>Cabecera:</b> marca jjn.dzz, se reconoce al abrir.</li><li><b>Cuerpo:</b> titular de la campaña + foto + resumen de 3 trucos.</li><li><b>Botón:</b> «Abrir mi guía» y después «Reservar videollamada gratis».</li><li><b>Pie:</b> redes, por qué lo recibe y darse de baja.</li></ul></div>
       <div class="box"><h3>A quién y cuándo</h3><p>A quien se apunta en la landing, <b>en el momento</b> (automatización). Segmentado por lo que eligió: ropa, colores, pelo y barba o todo.</p></div>
