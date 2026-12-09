@@ -35,7 +35,7 @@ Un carrusel de Instagram con la foto de producto lleva a una landing que regala 
 |---|---|---|
 | 1 · Redes sociales | Simulación en Instagram: carrusel 4:5 (3 imágenes), story 9:16 con sticker de enlace, bio y texto del post | [`campana/redes.html`](campana/redes.html) · [`campana/redes/`](campana/redes) |
 | 2 · Landing page | Pide nombre, correo y qué quiere mejorar (con consentimiento) a cambio de la guía. Pensada para móvil | [`campana/landing.html`](campana/landing.html) |
-| 3 · Email marketing | Bienvenida automática: cabecera, cuerpo, botón y pie. Asunto y preheader personalizados | [`campana/email.html`](campana/email.html) |
+| 3 · Email marketing | Bienvenida automática: cabecera, cuerpo, botón y pie. Asunto y preheader personalizados | [`campana/email.html`](campana/email.html) · plantilla: [`email-plantilla.html`](campana/email-plantilla.html) |
 | El regalo | Guía de 7 trucos (se puede guardar en PDF) | [`campana/guia.html`](campana/guia.html) |
 
 ## Cómo se mide

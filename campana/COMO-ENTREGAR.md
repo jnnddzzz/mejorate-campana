@@ -37,7 +37,7 @@ No hay que publicar nada. La publicación está simulada en el móvil (perfil co
 En clase basta con abrir el enlace del email. Si quieres que se envíe de verdad a quien se apunta:
 1. Crea cuenta gratis en https://www.mailerlite.com
 2. **Automatizaciones → Nueva → Cuando un suscriptor se une a un grupo** (grupo «Guía Acierta»).
-3. Añade un email: **Editor HTML personalizado** y pega el contenido de `campana/email.html`.
+3. Añade un email: **Editor HTML personalizado** y pega el contenido de `campana/email-plantilla.html` (la plantilla con etiquetas; `email.html` es la vista previa con datos de ejemplo).
 4. Asunto: «{$name}, tu guía para acertar a la primera ya está aquí». Preheader: «7 trucos para dejar de devolver ropa (y un regalo de 20 minutos)».
 5. Crea un campo personalizado `mejora` para que funcione la etiqueta {$mejora}.
 6. Envíate una prueba a tu correo. (Ahora mismo las altas de la landing te llegan por Formspree; para que entren solas en MailerLite habría que conectar la landing a MailerLite. Si quieres, lo hago.)
