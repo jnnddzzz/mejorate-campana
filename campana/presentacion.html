@@ -275,6 +275,7 @@
   function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080); deck.style.transform = `scale(${s}) translate(-50%, -50%)`; }
   function show(n) { i = Math.max(0, Math.min(slides.length - 1, n)); slides.forEach((s, k) => s.classList.toggle("on", k === i)); history.replaceState(null, "", "#" + (i + 1)); }
   addEventListener("resize", fit); fit(); show(i);
+  addEventListener("hashchange", () => show((parseInt(location.hash.slice(1)) || 1) - 1));
   addEventListener("keydown", e => {
     if (["ArrowRight", "ArrowDown", " ", "PageDown"].includes(e.key)) show(i + 1);
     if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) show(i - 1);
