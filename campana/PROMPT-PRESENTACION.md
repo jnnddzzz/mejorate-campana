@@ -59,4 +59,13 @@ ESTRUCTURA QUE QUIERO
 9. Cómo lo mido: los 3 KPIs y el embudo.
 10. Cierre: enlace a la web de la campaña y «¿Preguntas?».
 
-Te adjunto las imágenes (foto de producto, carrusel, story, capturas de la web y del email) para que las coloques en su diapositiva.
+IMÁGENES
+No te puedo adjuntar las fotos. En cada diapositiva que lleve imagen deja un hueco del tamaño correcto con un rótulo como [FOTO: carrusel 1] para que yo la ponga después. Las imágenes son estas (están publicadas, por si puedes usarlas):
+- Foto de producto (vertical): https://jnnddzzz.github.io/mejorate-campana/img/fotos/retrato/jano-1676.jpg
+- Carrusel 1, 2 y 3 (4:5): https://jnnddzzz.github.io/mejorate-campana/campana/redes/post-1.png · …/post-2.png · …/post-3.png
+- Story (9:16): https://jnnddzzz.github.io/mejorate-campana/campana/redes/story.png
+- Email (vertical, largo): https://jnnddzzz.github.io/mejorate-campana/campana/img/email.png
+- Web de la campaña en el móvil: https://jnnddzzz.github.io/mejorate-campana/campana/img/landing-movil-1.png
+Dónde va cada una: foto de producto en las diapositivas 1 y 5; carrusel y story en la 6; web en el móvil en la 7; email en la 8.
+
+Todo el texto de la presentación y de las notas, en español de España.
