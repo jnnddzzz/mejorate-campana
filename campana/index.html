@@ -253,6 +253,7 @@
         <label class="consent"><input type="checkbox" id="acepto" required>
           <span>Quiero recibir la guía y los correos de jjn.dzz. He leído la <a href="#privacidad">política de privacidad</a>.</span></label>
 
+        <input type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         <button class="btn btn-amber" id="send" type="submit">Quiero mi guía gratis →</button>
         <p class="err" id="form-err" role="alert" hidden></p>
         <p class="small-print">Sin spam: un correo de bienvenida y como mucho dos al mes. Te das de baja con un clic.</p>
@@ -261,7 +262,7 @@
       <div class="done" id="done" hidden aria-live="polite">
         <div class="check" aria-hidden="true">✓</div>
         <h2 class="serif">¡Hecho, <em class="chrome" id="done-name">crack</em>!</h2>
-        <p class="sub">Te acabo de mandar la guía al correo. Si no la ves, mira en Promociones o Spam. También la tienes aquí:</p>
+        <p class="sub" id="done-msg">Te acabo de mandar la guía al correo. Si no la ves, mira en Promociones o Spam. También la tienes aquí:</p>
         <a class="btn btn-amber" href="guia.html">Abrir la guía ahora</a>
         <a class="btn btn-ghost" id="book" href="https://jnnddzzz.github.io/mejorate/#reservar" style="width:100%">Reservar videollamada gratis (20 min)</a>
       </div>
@@ -403,6 +404,9 @@ Los 7 completos, gratis en mi guía «Acierta a la primera». Y con ella te rega
     const LANDING = {
       // Formspree: cada alta llega por email y queda en el panel. Cambia la URL si creas un formulario solo para la campaña.
       endpoint: "https://formspree.io/f/mjyyzqkr",
+      // Apps Script de la hoja «Acierta a la primera · Suscriptores»: guarda el alta y envía la guía al correo.
+      // Pega aquí la URL /exec (pasos en campana/ACTIVAR-EMAIL.md). Vacío = la guía solo se abre en pantalla.
+      altas: "",
       campana: "Acierta a la primera"
     };
 
@@ -443,15 +447,23 @@ Los 7 completos, gratis en mi guía «Acierta a la primera». Y con ella te rega
       const btn = $("#send"); btn.disabled = true; btn.textContent = "Enviando…";
       const data = { _subject: `Nuevo suscriptor (guía) · ${nombre}`, tipo: "Alta guía · campaña", campana: LANDING.campana,
         nombre, email: email.value.trim(), mejora: form.mejora.value, consentimiento: "Sí", fecha: new Date().toLocaleString("es-ES"), ...utm };
+      // Se envía a los dos sitios a la vez: la hoja (que manda el email con la guía) y Formspree (aviso para Jano)
+      const envios = [fetch(LANDING.endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) })
+        .then(r => { if (!r.ok) throw new Error(r.status); })];
+      if (LANDING.altas) envios.push(fetch(LANDING.altas, { method: "POST", mode: "no-cors", keepalive: true,
+        body: new URLSearchParams({ nombre, email: data.email, mejora: data.mejora, consentimiento: "Sí", web: form.web.value, ...utm }) }));
+      const res = await Promise.allSettled(envios);
       try {
-        const r = await fetch(LANDING.endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
-        if (!r.ok) throw new Error(r.status);
+        if (!res.some(r => r.status === "fulfilled")) throw new Error("sin conexión");
       } catch (_) {
         btn.disabled = false; btn.textContent = "Quiero mi guía gratis →";
         err.textContent = "No se ha podido enviar. Revisa tu conexión y prueba otra vez."; err.hidden = false; return;
       }
       try { localStorage.setItem("acierta_nombre", nombre); } catch (_) {}
       $("#done-name").textContent = nombre.split(" ")[0];
+      $("#done-msg").textContent = LANDING.altas
+        ? "Te acabo de mandar la guía a tu correo. Si no la ves en un par de minutos, mira en Promociones o Spam. También la tienes aquí:"
+        : "Aquí tienes tu guía con los 7 trucos:";
       form.hidden = true; $("#done").hidden = false;
       $("#form-card").scrollIntoView({ behavior: "smooth", block: "start" });
     });

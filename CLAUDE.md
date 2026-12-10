@@ -67,6 +67,7 @@ Hombres de **16 a 40 años**, usuarios de redes sociales, que no saben vestirse 
 - Foto de producto: `jano-1676` (cuero negro, pared naranja). Acento ámbar `#E1A14A` sacado de la pared. Ojos en el tercio superior, mira a la izquierda (hacia el texto del post).
 - Objetivo: 150 suscriptores en 4 semanas, 20 reservas (embudo: 40 000 alcance × 1,5 % = 600 visitas × 25 % = 150 × 20 % = 30 clics → 20 reservas). KPIs: CTR redes ≥ 1,5 %, conversión landing ≥ 25 %, clic a reservar del email ≥ 20 %.
 - Las altas de la landing van al mismo Formspree (`mjyyzqkr`) con asunto «Nuevo suscriptor (guía)». Si se crea un formulario aparte, cambiar `LANDING.endpoint` en `campana/index.html`.
+- Envío real de la guía: hoja **«Acierta a la primera · Suscriptores»** (id `16Odw9ueydNRHjM-4Cg3YB9aHA71YUjdPP14pl7sI3zY`) con el Apps Script `apps-script/Suscriptores.gs` (guarda el alta y envía la plantilla `email-plantilla.html` desde el Gmail de Jano, baja con enlace firmado, máx. 80/día, no repite en 24 h, campo trampa `web`). La web lo llama si `LANDING.altas` tiene la URL /exec (pasos en `campana/ACTIVAR-EMAIL.md`); si está vacío, el mensaje final no dice que se ha enviado.
 - El email usa imágenes con la URL de GitHub Pages de `mejorate-campana` (activar Pages para que se vean).
 - Imágenes y PDF se regeneran con `node campana/export.js`. Respuestas del banco de preguntas: `campana/PREPARACION-ORAL.md`.
 
